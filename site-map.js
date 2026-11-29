@@ -4,6 +4,7 @@
  *         built by generate-map-extra.py).  1906-map.json uses the same shape.
  * Usage:  MalankaraMap.init({ el:'#malankaraMap', data:'malankara.json', extra:'map-extra.json',
  *                              search:true, nearest:true, loader:'#mapLoader' });
+ * Option:  only:["exact place name" or {n:"exact place name", s:"diocese-slug"}, ...] shows just those places (used by the Liberation page); omit it for the full map.
  * Needs:  Leaflet + leaflet.markercluster (loaded from cdnjs automatically if the page lacks them).
  * Imagery: Esri World Imagery (+ Esri place labels); Light/Dark use Esri Light/Dark Gray Canvas (no API key needed).
  */
@@ -210,11 +211,13 @@
   function start(root, cfg, data, extra, hideLoader) {
     var LBL = cfg.labels || {};
     function dioName(slug) { var l = LBL[slug] || (DIO[slug] && [DIO[slug][2], DIO[slug][3]]); return l ? two(l) : ""; }
-    var entries = [];
-    data.forEach(function (p, i) {
+    var entries = [], ONLY = null;
+    if (cfg.only) { ONLY = {}; cfg.only.forEach(function (o) { var n = typeof o === "string" ? o : o.n; (ONLY[n] = ONLY[n] || []).push(typeof o === "string" ? "" : (o.s || "")); }); }
+    data.forEach(function (p) {
+      if (ONLY) { var w = ONLY[p.n]; if (!w || (w.indexOf("") < 0 && w.indexOf(slugOf(p.d)) < 0)) return; }
       var x = extra[p.n] || [], slug = slugOf(p.d), dd = DIO[slug];
       var icon = x[0] || (p.status === "caution" || p.status === "semi" ? "c" : p.status === "death" ? "x" : "p");
-      entries.push({ i: i, n: p.n, ml: x[1] || "", t: x[2] || "", icon: icon, slug: slug, col: dd ? dd[1] : "#4a5d3d", ds: p.ds || "", lat: p.lat, lon: p.lon, status: p.status || "",
+      entries.push({ i: entries.length, n: p.n, ml: x[1] || "", t: x[2] || "", icon: icon, slug: slug, col: dd ? dd[1] : "#4a5d3d", ds: p.ds || "", lat: p.lat, lon: p.lon, status: p.status || "",
         shr: x[2] === "H" && icon === "p", k: norm(p.n), kml: x[1] || "" });
     });
 
@@ -418,7 +421,7 @@
       if (cfg.symbols !== false) {
         h += "<h4>" + esc(t("symbols")) + "</h4>";
         ["p", "b", "m", "a", "s", "z", "e", "o", "h", "c", "k", "x"].forEach(function (k) { if (!usedIcon[k]) return; h += '<label class="mm-row"><input type="checkbox" data-i="' + k + '"' + (onIcon[k] !== false ? " checked" : "") + ">" + glyphSVG(k) + "<span>" + esc(two(T.leg[k])) + "</span></label>"; });
-        h += '<label class="mm-row"><input type="checkbox" data-shr="1"' + (shrinesOn ? " checked" : "") + '><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4" fill="#6b7a5c"/></svg><span>' + esc(t("shrines")) + "</span></label>";
+        if (entries.some(function (e) { return e.shr; })) h += '<label class="mm-row"><input type="checkbox" data-shr="1"' + (shrinesOn ? " checked" : "") + '><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4" fill="#6b7a5c"/></svg><span>' + esc(t("shrines")) + "</span></label>";
       }
       panel.innerHTML = h;
     }
