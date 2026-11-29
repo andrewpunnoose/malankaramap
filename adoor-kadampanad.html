@@ -179,6 +179,21 @@ html[lang="ml"] .pgnote>summary{letter-spacing:normal;text-transform:none;font-s
   </div>
 </section>
 
+<section class="px-5 sm:px-8 pb-14 sm:pb-16 max-w-4xl mx-auto" id="diocese-map">
+  <style>
+  #mapWrap{position:relative;width:100%;height:440px;overflow:hidden;border:1px solid #DBE1D2;border-radius:16px;box-shadow:0 8px 30px rgba(17,24,39,.10);background:#EEF0E6}
+  .dark #mapWrap{border-color:rgba(255,255,255,.1);background:#1f2937}
+  @media (min-width:640px){#mapWrap{height:520px}}
+  #mapWrap,#malankaraMap{scroll-margin-top:5.5rem}
+  </style>
+  <h2 class="font-serif font-normal text-xl sm:text-2xl text-ink dark:text-ivory mb-2" data-en="On the Map" data-ml="ഭൂപടത്തിൽ">On the Map</h2>
+  <p class="font-sans text-xs text-muted mb-7" data-en="Every institution of the diocese. Select a pin for details, or select any entry in the lists below to find it on the map. Closed and schismatic-occupied places stay hidden until ticked under Layers." data-ml="ഭദ്രാസനത്തിലെ എല്ലാ സ്ഥാപനങ്ങളും. വിവരങ്ങൾക്ക് അടയാളം തിരഞ്ഞെടുക്കുക; അല്ലെങ്കിൽ ചുവടെയുള്ള പട്ടികകളിൽ ഏതെങ്കിലും സ്ഥാപനം തിരഞ്ഞെടുത്താൽ ഭൂപടത്തിൽ അതിന്റെ സ്ഥാനം കാണാം. അടച്ചവയും വിഘടിത വിഭാഗം കൈവശമുള്ളവയും ‘ലെയറുകൾ’ എന്നതിൽ തിരഞ്ഞെടുത്താൽ മാത്രം കാണാം.">Every institution of the diocese. Select a pin for details, or select any entry in the lists below to find it on the map. Closed and schismatic-occupied places stay hidden until ticked under Layers.</p>
+  <div id="mapWrap"><div id="malankaraMap" role="application" aria-label="Map of the diocese’s institutions"></div></div>
+  <p class="text-center mt-3 font-sans text-[11px] tracking-wide text-muted" data-en="Satellite imagery © Esri, Maxar, Earthstar Geographics." data-ml="ഉപഗ്രഹ ചിത്രങ്ങൾ © Esri, Maxar, Earthstar Geographics.">Satellite imagery © Esri, Maxar, Earthstar Geographics.</p>
+  <script src="site-map.js?v=20261128b" defer></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){if(window.MalankaraMap)MalankaraMap.init({el:"#malankaraMap",data:"malankara.json",extra:"map-extra.json",diocese:"adoor-kadampanad",cluster:false,nearest:false,dioceseLinks:false,link:"ol li[data-en]"})});</script>
+</section>
+
 <section class="px-5 sm:px-8 pb-10 sm:pb-12 max-w-4xl mx-auto">
   <h2 class="font-serif font-normal text-lg sm:text-xl text-ink dark:text-ivory mb-5" data-en="Palaces" data-ml="അരമനകൾ">Palaces</h2>
   <ol class="list-decimal marker:text-taupe marker:font-serif columns-1 sm:columns-2 gap-x-10 pl-5 space-y-1.5 text-[13.5px] text-body/75 dark:text-ivory/60 [&_li]:break-inside-avoid [&_a]:hover:text-sage-dark [&_a]:dark:hover:text-sage">

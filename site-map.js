@@ -5,6 +5,8 @@
  * Usage:  MalankaraMap.init({ el:'#malankaraMap', data:'malankara.json', extra:'map-extra.json',
  *                              search:true, nearest:true, loader:'#mapLoader' });
  * Option:  only:["exact place name" or {n:"exact place name", s:"diocese-slug"}, ...] shows just those places (used by the Liberation page); omit it for the full map.
+ *          diocese:"kollam" shows only that diocese (diocese pages); link:"ol li[data-en]" makes matching list items on the page
+ *          click through to their pin. Both read malankara.json live, so Directory Studio edits show up with no page changes.
  * Needs:  Leaflet + leaflet.markercluster (loaded from cdnjs automatically if the page lacks them).
  * Imagery: Esri World Imagery (+ Esri place labels); Light/Dark use Esri Light/Dark Gray Canvas (no API key needed).
  */
@@ -141,6 +143,8 @@
     '.mm-cl{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#4a5d3d;color:#fff;font:600 13px Inter,system-ui,sans-serif;border:2.5px solid rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(0,0,0,.4),0 0 0 6px rgba(74,93,61,.28)}.dark .mm-cl{background:#6b8259}' +
     '.mm-hl{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#ba9450;color:#10140d;font:700 14px Inter,system-ui,sans-serif;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.5)}' +
     '.mm-you{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 8px rgba(37,99,235,.28)}' +
+    '.mm-linked{cursor:pointer;transition:color .15s}.mm-linked:hover,.mm-linked:focus-visible{color:#4a5d3d}.dark .mm-linked:hover,.dark .mm-linked:focus-visible{color:#a5bd92}.mm-linked:focus-visible{outline:2px solid #ba9450;outline-offset:2px}' +
+    '.mm-linked::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.4em;vertical-align:-.06em;background:currentColor;opacity:0;transition:opacity .15s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 7.4a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 7.4a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2z%27/%3E%3C/svg%3E") center/contain no-repeat}.mm-linked:hover::after,.mm-linked:focus-visible::after{opacity:.75}' +
     '.mm-ctl{position:absolute;top:12px;right:12px;z-index:800;display:flex;gap:8px;align-items:flex-start;pointer-events:none}.mm-ctl>*{pointer-events:auto}' +
     '@media(max-width:560px){.mm-ctl{left:52px;right:8px;flex-wrap:wrap;justify-content:flex-end;gap:6px}.mm-seg button,.mm-btn{padding:6px 9px;font-size:11px}.mm-btn{padding:7px 10px}}' +
     'html[lang=ml] .mm-seg button,html[lang=ml] .mm-btn{font-size:12.5px;font-weight:600;padding:6px 9px;letter-spacing:0;line-height:1.35;font-family:MMNum,Arima,serif}' +
@@ -211,9 +215,10 @@
   function start(root, cfg, data, extra, hideLoader) {
     var LBL = cfg.labels || {};
     function dioName(slug) { var l = LBL[slug] || (DIO[slug] && [DIO[slug][2], DIO[slug][3]]); return l ? two(l) : ""; }
-    var entries = [], ONLY = null;
+    var entries = [], ONLY = null, DIOCESE = cfg.diocese ? slugOf(cfg.diocese) : "";
     if (cfg.only) { ONLY = {}; cfg.only.forEach(function (o) { var n = typeof o === "string" ? o : o.n; (ONLY[n] = ONLY[n] || []).push(typeof o === "string" ? "" : (o.s || "")); }); }
     data.forEach(function (p) {
+      if (DIOCESE && slugOf(p.d) !== DIOCESE) return;
       if (ONLY) { var w = ONLY[p.n]; if (!w || (w.indexOf("") < 0 && w.indexOf(slugOf(p.d)) < 0)) return; }
       var x = extra[p.n] || [], slug = slugOf(p.d), dd = DIO[slug];
       var icon = x[0] || (p.status === "caution" || p.status === "semi" ? "c" : p.status === "death" ? "x" : "p");
@@ -400,6 +405,7 @@
     var usedDio = {}, usedIcon = {}; entries.forEach(function (e) { usedDio[e.slug] = (usedDio[e.slug] || 0) + 1; usedIcon[e.fi] = (usedIcon[e.fi] || 0) + 1; if (e.g === "k") usedIcon.k = usedIcon.k || 1; });
     Object.keys(usedDio).forEach(function (k) { onDio[k] = true; }); Object.keys(usedIcon).forEach(function (k) { onIcon[k] = true; });
     onIcon.c = false; onIcon.x = false; onIcon.k = false;
+    if (DIOCESE === "knanaya") onIcon.k = true;
     var applyT = null;
     function applyFilters() { clearTimeout(applyT); applyT = setTimeout(function () { cg.clearLayers(); cg.addLayers(entries.filter(visible).map(function (e) { return e.m; })); clearTimeout(lblT); lblT = setTimeout(drawLabels, 60); }, 30); }
     function visible(e) { return onDio[e.slug] !== false && onIcon[e.fi] !== false && (!e.g || onIcon[e.g] !== false) && (shrinesOn || !e.shr); }
@@ -416,8 +422,11 @@
     layersBtn.addEventListener("click", function () { panel.hidden = !panel.hidden; layersBtn.setAttribute("aria-expanded", String(!panel.hidden)); if (!panel.hidden && typeof setMeta === "function") setMeta(""); });
     function glyphSVG(ic) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#6b7a5c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + GLYPH[ic].replace(/fill="F"/g, 'fill="#6b7a5c"') + "</svg>"; }
     function renderPanel() {
-      var h = '<h4>' + esc(t("dioceses")) + '</h4><div class="mm-acts"><button type="button" data-a="all">' + esc(t("all")) + '</button><button type="button" data-a="none">' + esc(t("none")) + "</button></div>";
-      T.dio.forEach(function (d) { if (!usedDio[d[0]]) return; h += '<label class="mm-row"><input type="checkbox" data-d="' + d[0] + '"' + (onDio[d[0]] !== false ? " checked" : "") + '><i style="background:' + d[1] + '"></i><span>' + esc(dioName(d[0])) + "</span></label>"; });
+      var h = "";
+      if (!DIOCESE) {
+        h = '<h4>' + esc(t("dioceses")) + '</h4><div class="mm-acts"><button type="button" data-a="all">' + esc(t("all")) + '</button><button type="button" data-a="none">' + esc(t("none")) + "</button></div>";
+        T.dio.forEach(function (d) { if (!usedDio[d[0]]) return; h += '<label class="mm-row"><input type="checkbox" data-d="' + d[0] + '"' + (onDio[d[0]] !== false ? " checked" : "") + '><i style="background:' + d[1] + '"></i><span>' + esc(dioName(d[0])) + "</span></label>"; });
+      }
       if (cfg.symbols !== false) {
         h += "<h4>" + esc(t("symbols")) + "</h4>";
         ["p", "b", "m", "a", "s", "z", "e", "o", "h", "c", "k", "x"].forEach(function (k) { if (!usedIcon[k]) return; h += '<label class="mm-row"><input type="checkbox" data-i="' + k + '"' + (onIcon[k] !== false ? " checked" : "") + ">" + glyphSVG(k) + "<span>" + esc(two(T.leg[k])) + "</span></label>"; });
@@ -442,7 +451,20 @@
 
     /* views */
     var all = L.latLngBounds(entries.map(function (e) { return [e.lat, e.lon]; }));
-    function fitAll() { map.fitBounds(all.pad(0.06), { animate: true }); }
+    /* Diocese maps open on the diocese's main cluster: a Kerala diocese with a few Gulf churches should not open zoomed out to Arabia.
+       Pins far from the median (more than max(150 km, 4 x the median distance)) are left out of the opening view only; zoom out to see them. */
+    function mainBounds() {
+      var pts = entries.filter(visible); if (!pts.length) pts = entries;
+      if (pts.length > 3) {
+        var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a[Math.floor(a.length / 2)]; };
+        var mla = med(pts.map(function (e) { return e.lat; })), mlo = med(pts.map(function (e) { return e.lon; }));
+        var ds = pts.map(function (e) { return dist(mla, mlo, e.lat, e.lon); }), lim = Math.max(150, 4 * med(ds));
+        var near = pts.filter(function (e, i) { return ds[i] <= lim; });
+        if (near.length >= Math.max(3, pts.length * 0.5)) pts = near;
+      }
+      return L.latLngBounds(pts.map(function (e) { return [e.lat, e.lon]; }));
+    }
+    function fitAll() { var o = { animate: true }; if (DIOCESE) o.maxZoom = 14; map.fitBounds((DIOCESE ? mainBounds() : all).pad(0.06), o); }
     /* opening view: if the page gives a "home" area (India and the Gulf on the index map) use it, else fit every pin */
     function homeView(animate) {
       var H = cfg.home; if (!H) { fitAll(); return; }
@@ -611,7 +633,34 @@
     setMode(mode, false); renderUI(); homeView(false); setMeta("");
     map.once("load", hideLoader); setTimeout(hideLoader, 1200); hideLoader();
     window.addEventListener("resize", function () { map.invalidateSize(); });
-    var api = { map: map, entries: entries, focus: focusEntry, fitAll: fitAll };
+    /* link:"selector" - list items on the page (name in data-en or the text) become buttons that fly to their pin.
+       Exact name first; otherwise the item's words must all appear in exactly one best-fitting place name
+       (e.g. "Mulanthuruthy Srambikkal Malpanate" inside "... Cathedral & Srambikkal Malpanate"). Anything unsure stays a plain item. */
+    function linkLists(sel) {
+      var lis = Array.prototype.slice.call(document.querySelectorAll(sel)); if (!lis.length) return;
+      var exact = {}, toks = entries.map(function (e) { return norm(e.n).split(" "); });
+      entries.forEach(function (e) { var k = norm(e.n); (exact[k] = exact[k] || []).push(e); });
+      function find(txt) {
+        var k = norm(txt); if (!k) return null;
+        if (exact[k]) return exact[k].filter(visible)[0] || exact[k][0];
+        var lt = k.split(" "); if (lt.length < 3) return null;
+        var best = null, bx = 1e9, tie = false;
+        entries.forEach(function (e, i) {
+          var et = toks[i]; if (!lt.every(function (w) { return et.indexOf(w) >= 0; })) return;
+          var x = et.length - lt.length; if (x < bx) { best = e; bx = x; tie = false; } else if (x === bx) tie = true;
+        });
+        return best && !tie && bx <= 6 ? best : null;
+      }
+      lis.forEach(function (li) {
+        if (li.__mm) return;
+        var e = find(li.getAttribute("data-en") || li.textContent); if (!e) return;
+        li.__mm = 1; li.classList.add("mm-linked"); li.tabIndex = 0; li.setAttribute("role", "button");
+        li.addEventListener("click", function (ev) { if (ev.target.closest && ev.target.closest("a")) return; focusEntry(e); });
+        li.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); focusEntry(e); } });
+      });
+    }
+    if (cfg.link) linkLists(cfg.link);
+    var api = { map: map, entries: entries, focus: focusEntry, fitAll: fitAll, linkLists: linkLists };
     window.MalankaraMap.last = api;
     return api;
   }
