@@ -31,7 +31,15 @@
     next: ["Next", "അടുത്തത്"], of: ["of", "/"], matches: ["matches", "ഫലങ്ങൾ"], loc: ["Getting your location…", "നിങ്ങളുടെ സ്ഥാനം കണ്ടെത്തുന്നു…"],
     locDenied: ["Location access was denied — enable it in your browser settings to use this.", "സ്ഥാനം ഉപയോഗിക്കാനുള്ള അനുമതി നിരസിക്കപ്പെട്ടു; ഇത് ഉപയോഗിക്കാൻ ബ്രൗസർ ക്രമീകരണത്തിൽ അനുവദിക്കുക."],
     locFail: ["Couldn’t get your location. Please try again.", "നിങ്ങളുടെ സ്ഥാനം ലഭ്യമായില്ല. വീണ്ടും ശ്രമിക്കുക."],
-    you: ["Your location", "നിങ്ങളുടെ സ്ഥാനം"], loading: ["Map could not be loaded.", "ഭൂപടം ലോഡ് ചെയ്യാനായില്ല."]
+    you: ["Your location", "നിങ്ങളുടെ സ്ഥാനം"], loading: ["Map could not be loaded.", "ഭൂപടം ലോഡ് ചെയ്യാനായില്ല."],
+    trails: ["Pilgrim trails", "തീർത്ഥാടന പാതകൾ"], stops: ["stops", "സ്ഥലങ്ങൾ"], stop: ["Stop", "സ്ഥലം"], km: ["km", "കി.മീ"], total: ["Total", "ആകെ"],
+    sacred: ["Sacred sites", "വിശുദ്ധ സ്ഥലങ്ങൾ"], tombs: ["Saints’ tombs", "വിശുദ്ധരുടെ കബറിടങ്ങൾ"], martyrs: ["Martyrs’ parishes", "രക്തസാക്ഷികളുടെ ഇടവകകൾ"],
+    areas: ["Diocese areas", "ഭദ്രാസന പ്രദേശങ്ങൾ"], areaOf: ["Approximate diocese area", "ഭദ്രാസനത്തിന്റെ ഏകദേശ പ്രദേശം"],
+    areasNote: ["Approximate: drawn from parish locations, not official boundaries.", "ഏകദേശ രൂപം: ഇടവകകളുടെ സ്ഥാനങ്ങളിൽ നിന്ന് വരച്ചത്; ഔദ്യോഗിക അതിർത്തികളല്ല."],
+    tombLbl: ["Tomb", "കബറിടം"], martyrParish: ["Martyrs’ parish", "രക്തസാക്ഷികളുടെ ഇടവക"], entombed: ["Entombed at", "കബറടക്കം"], readStory: ["Read the story", "കഥ വായിക്കുക"],
+    approxLoc: ["Location approximate", "സ്ഥാനം ഏകദേശം"], navigate: ["Open in Google Maps", "ഗൂഗിൾ മാപ്സിൽ തുറക്കുക"], printRoute: ["Print route", "പ്രിന്റ് ചെയ്യുക"],
+    endTrail: ["Close trail", "പാത അടയ്ക്കുക"], collapse: ["Show or hide stops", "സ്ഥലങ്ങൾ കാണിക്കുക/മറയ്ക്കുക"], routing: ["Working out the road route…", "വഴി കണക്കാക്കുന്നു…"],
+    byRoad: ["Distances are by road.", "ദൂരം റോഡ് വഴിയാണ്."], straight: ["Straight-line estimate (road route unavailable).", "നേർരേഖാ ദൂരം (റോഡ് റൂട്ട് ലഭ്യമല്ല)."]
   };
   var TYPE = { P: ["Episcopal palace", "അരമന"], V: ["Convent", "മഠം"], M: ["Monastery", "ദയറ"], C: ["Cathedral", "ഭദ്രാസനപള്ളി"],
     S: ["Seminary", "സെമിനാരി"], T: ["Student centre", "വിദ്യാർത്ഥി കേന്ദ്രം"], N: ["Sunday school", "ഞായർ പള്ളിക്കൂടം"],
@@ -172,6 +180,31 @@
     '.mm-pf{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 14px}.mm .mm-pf a,.mm .mm-pf button{font:600 12px Inter,system-ui,sans-serif;text-decoration:none;color:#fff;background:#4a5d3d;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}.mm .mm-pf a.o{background:transparent;color:#4a5d3d;border:1px solid #4a5d3d}.dark .mm .mm-pf a.o{color:#a5bd92;border-color:#a5bd92;background:transparent}.dark .mm .mm-pf a:not(.o),.dark .mm .mm-pf button{background:#6b8259;color:#fff}' +
     '.mm-nl{margin:0;padding:6px 8px 12px;list-style:none;max-width:300px}.mm-nl li{display:flex;gap:10px;align-items:baseline;padding:8px;border-radius:10px;cursor:pointer}.mm-nl li:hover{background:rgba(74,93,61,.1)}.mm-nl b{flex:none;width:20px;height:20px;border-radius:50%;background:#ba9450;color:#10140d;font:700 11px/20px Inter,sans-serif;text-align:center}.mm-nl span{flex:1;min-width:0}.mm-nl em{display:block;font:italic 12px Marcellus,Georgia,serif;opacity:.65}.mm-nl small{flex:none;font:12px Inter,sans-serif;opacity:.7}' +
     'html[lang=ml] .mm-popup,html[lang=ml] .mm-panel,html[lang=ml] .mm-ctl{font-family:MMNum,Arima,serif}html[lang=ml] .mm-ph h3,html[lang=ml] .mm-sub{font-family:MMNum,Arima,serif}html[lang=ml] .mm-popup *,html[lang=ml] .mm-panel *,html[lang=ml] .mm-ctl *{font-family:MMNum,Inter,Arima,serif;letter-spacing:normal}html[lang=ml] .mm-ph h3,html[lang=ml] .mm-sub,html[lang=ml] .mm-nl em{font-family:MMNum,Marcellus,Arima,serif}' +
+    '.mm-brk{display:none}.mm-ctl.mm-two{flex-wrap:wrap;justify-content:flex-end}.mm-ctl.mm-two .mm-brk{display:block;flex:0 0 100%;width:100%;height:0}' +
+    '.mm .mm-body p{margin:0 0 8px}' +
+    '.mm-trail-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:4px 0 0;padding:8px 11px;border:0;border-radius:11px;background:rgba(74,93,61,.09);color:inherit;font:600 12.5px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;transition:background .15s}' +
+    '.mm-trail-row:hover{background:rgba(74,93,61,.18)}.mm-trail-row small{flex:none;font:500 11px Inter,system-ui,sans-serif;opacity:.6}.mm-trail-row.is-on{background:#4a5d3d;color:#fff}.mm-trail-row.is-on small{opacity:.85}' +
+    '.dark .mm-trail-row{background:rgba(165,189,146,.12)}.dark .mm-trail-row:hover{background:rgba(165,189,146,.22)}.dark .mm-trail-row.is-on{background:#6b8259}' +
+    '.mm-sac{background:none;border:0}.mm-sac b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.5);color:#fff;cursor:pointer}.mm-sac-tomb b{background:#ba9450}.mm-sac-martyr b{background:#8a2b2b}' +
+    '.mm-tn{background:none;border:0}.mm-tn b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#10140d;color:#f4e3b8;border:2px solid #ba9450;font:700 12px Inter,system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.55)}' +
+    '.mm-trail{position:absolute;z-index:810;left:12px;bottom:12px;width:min(372px,calc(100% - 24px));max-height:52%;display:flex;flex-direction:column;border-radius:18px;background:rgba(250,248,242,.97);backdrop-filter:blur(16px);box-shadow:0 18px 44px -14px rgba(16,20,13,.65);border:1px solid rgba(255,255,255,.7);font:13px/1.4 Inter,system-ui,sans-serif;color:#2b3326;overflow:hidden}' +
+    '.dark .mm-trail{background:rgba(31,41,55,.97);color:#e5e7eb;border-color:rgba(247,245,238,.12)}.mm-trail[hidden]{display:none}' +
+    '.mm-trail-h{display:flex;align-items:flex-start;gap:6px;padding:12px 10px 8px 14px}.mm-trail-h h3{flex:1;margin:0;font:400 18px/1.25 Marcellus,Georgia,serif}' +
+    '.mm-trail-h button{flex:none;width:30px;height:30px;border:0;border-radius:50%;background:rgba(74,93,61,.12);color:inherit;cursor:pointer;font-size:17px;line-height:1}' +
+    '.mm-trail-b{overflow:auto;padding:0 14px 6px;overscroll-behavior:contain}.mm-trail.is-min .mm-trail-b,.mm-trail.is-min .mm-trail-f{display:none}' +
+    '.mm-trail-p{margin:0 0 8px;opacity:.78;font-size:12.5px}' +
+    '.mm-ts{display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-radius:10px;cursor:pointer}.mm-ts:hover,.mm-ts:focus-visible{background:rgba(74,93,61,.1);outline:0}' +
+    '.mm-ts i{flex:none;width:22px;height:22px;border-radius:50%;background:#10140d;color:#f4e3b8;border:1.5px solid #ba9450;font:700 11px/19px Inter,sans-serif;text-align:center;font-style:normal}' +
+    '.mm-ts span{flex:1;min-width:0;font-weight:600}.mm-ts em{display:block;font:italic 12px Marcellus,Georgia,serif;opacity:.7;font-weight:400}' +
+    '.mm-leg{margin:0 0 0 14px;padding:0 0 0 18px;border-left:2px dotted rgba(186,148,80,.75);font:600 11.5px Inter,sans-serif;color:#7c6a4a;min-height:18px}.dark .mm-leg{color:#d4b06a}' +
+    '.mm-trail-t{margin:8px 0 2px;font:600 12.5px Inter,sans-serif}.mm-trail-n{margin:4px 0 0;font-size:11.5px;opacity:.6;font-style:italic}' +
+    '.mm-trail-f{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px 14px}' +
+    '.mm-trail-f a,.mm-trail-f button{font:600 12px Inter,system-ui,sans-serif;text-decoration:none;border-radius:999px;padding:8px 14px;cursor:pointer;border:1px solid #4a5d3d;color:#4a5d3d;background:transparent}.mm-trail-f a.p{background:#4a5d3d;color:#fff}' +
+    '.dark .mm-trail-f a,.dark .mm-trail-f button{border-color:#a5bd92;color:#a5bd92}.dark .mm-trail-f a.p{background:#6b8259;color:#fff;border-color:#6b8259}' +
+    'html[lang=ml] .mm-trail *,html[lang=ml] .mm-trail-row{font-family:MMNum,Inter,Arima,serif;letter-spacing:normal}' +
+    '#mapWrap .mm-trail .mm-trail-p{font-size:12.5px;line-height:1.45}#mapWrap .mm-trail .mm-trail-t{font-size:12.5px;line-height:1.4}#mapWrap .mm-trail .mm-trail-n{font-size:11.5px;line-height:1.4}' +
+    '#mapWrap .mm-popup .mm-body p{font-size:13.5px;line-height:1.5}#mapWrap .mm-popup .mm-body p.mm-note{font-size:11.5px}#mapWrap .mm-popup .mm-body p.mm-none{font-size:12px}' +
+    '@media(max-width:560px){.mm-trail{left:8px;bottom:8px;width:calc(100% - 16px);max-height:46%}}' +
     '@media(max-width:640px){.mm-ctl{top:8px;right:8px;gap:6px}.mm-seg button{padding:6px 9px;font-size:11.5px}.mm-btn{padding:8px 11px;font-size:11.5px}.mm-panel{top:50px;right:8px;width:min(268px,calc(100% - 16px))}.mm-body{max-height:170px}}';
 
   /* ---------- sanitise a My Maps description ---------- */
@@ -392,6 +425,7 @@
 
     /* filters */
     var onDio = {}, onIcon = {}, shrinesOn = true;
+    var SAC = cfg.sacred ? { data: null, on: { tombs: false, martyrs: false, areas: false }, layers: {}, tok: 0, stopMarkers: [], legs: null, road: false } : null;
     /* Closed and schismatic-occupied places are not held by the Church, so they start switched off.
        They appear only when ticked under Layers, or when a search or "nearest parish" result jumps to one.
        e.g groups them by status too, so a place marked occupied but drawn with another symbol is covered as well.
@@ -407,7 +441,7 @@
     onIcon.c = false; onIcon.x = false; onIcon.k = false;
     if (DIOCESE === "knanaya") onIcon.k = true;
     var applyT = null;
-    function applyFilters() { clearTimeout(applyT); applyT = setTimeout(function () { cg.clearLayers(); cg.addLayers(entries.filter(visible).map(function (e) { return e.m; })); clearTimeout(lblT); lblT = setTimeout(drawLabels, 60); }, 30); }
+    function applyFilters() { clearTimeout(applyT); applyT = setTimeout(function () { cg.clearLayers(); cg.addLayers(entries.filter(visible).map(function (e) { return e.m; })); clearTimeout(lblT); lblT = setTimeout(drawLabels, 60); if (SAC) sacRefreshAreas(); }, 30); }
     function visible(e) { return onDio[e.slug] !== false && onIcon[e.fi] !== false && (!e.g || onIcon[e.g] !== false) && (shrinesOn || !e.shr); }
     cg.addLayers(entries.filter(visible).map(function (e) { return e.m; }));
 
@@ -432,11 +466,12 @@
         ["p", "b", "m", "a", "s", "z", "e", "o", "h", "c", "k", "x"].forEach(function (k) { if (!usedIcon[k]) return; h += '<label class="mm-row"><input type="checkbox" data-i="' + k + '"' + (onIcon[k] !== false ? " checked" : "") + ">" + glyphSVG(k) + "<span>" + esc(two(T.leg[k])) + "</span></label>"; });
         if (entries.some(function (e) { return e.shr; })) h += '<label class="mm-row"><input type="checkbox" data-shr="1"' + (shrinesOn ? " checked" : "") + '><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="4" fill="#6b7a5c"/></svg><span>' + esc(t("shrines")) + "</span></label>";
       }
+      if (SAC) h = sacredPanelHTML() + h;
       panel.innerHTML = h;
     }
     panel.addEventListener("change", function (ev) {
       var i = ev.target; if (i.hasAttribute("data-d")) { onDio[i.getAttribute("data-d")] = i.checked;
-        if (i.getAttribute("data-d") === "knanaya" && usedIcon.k) { onIcon.k = i.checked; var kb = panel.querySelector('[data-i="k"]'); if (kb) kb.checked = i.checked; } } else if (i.hasAttribute("data-i")) onIcon[i.getAttribute("data-i")] = i.checked; else if (i.hasAttribute("data-shr")) shrinesOn = i.checked;
+        if (i.getAttribute("data-d") === "knanaya" && usedIcon.k) { onIcon.k = i.checked; var kb = panel.querySelector('[data-i="k"]'); if (kb) kb.checked = i.checked; } } else if (i.hasAttribute("data-i")) onIcon[i.getAttribute("data-i")] = i.checked; else if (i.hasAttribute("data-shr")) shrinesOn = i.checked; else if (i.hasAttribute("data-sac")) { sacToggle(i.getAttribute("data-sac"), i.checked); return; }
       applyFilters();
     });
     panel.addEventListener("click", function (ev) {
@@ -444,7 +479,7 @@
       Object.keys(onDio).forEach(function (k) { onDio[k] = a === "all"; }); Array.prototype.forEach.call(panel.querySelectorAll("[data-d]"), function (c) { c.checked = a === "all"; }); applyFilters();
     });
     function renderUI() {
-      segBtns.forEach(function (b) { var k = b.getAttribute("data-s"), lb = t(k); b.innerHTML = MM_ICON[k]; b.setAttribute("aria-label", lb); b.title = lb; }); layersBtn.textContent = t("layers"); renderPanel();
+      segBtns.forEach(function (b) { var k = b.getAttribute("data-s"), lb = t(k); b.innerHTML = MM_ICON[k]; b.setAttribute("aria-label", lb); b.title = lb; }); layersBtn.textContent = t("layers"); renderPanel(); if (SAC) sacCard();
       if (openEntry && openEntry.m.isPopupOpen()) openEntry.m.setPopupContent(popupHTML(openEntry));
       if (nearBtn) nearBtn.textContent = t("near");
     }
@@ -602,6 +637,222 @@
       if (window.MutationObserver) new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
       ctl.appendChild(fb); label();
     })();
+    /* ================= map buttons: keep the bar tidy on narrow screens =================
+       If every button fits on one row, they stay on one row. If not (very small phones), the bar is split into two
+       rows of similar width (e.g. style + Near me on top, Layers + search + full screen below), never one lonely button. */
+    var ctlBrk = document.createElement("span"); ctlBrk.className = "mm-brk"; ctlBrk.setAttribute("aria-hidden", "true");
+    function placeChrome() {
+      try {
+        var top = ctl.offsetTop + ctl.offsetHeight + 8;
+        panel.style.top = top + "px"; panel.style.maxHeight = Math.max(160, root.clientHeight - top - 64) + "px";
+        if (form) { var op = form.offsetParent || form.parentNode, a = ctl.getBoundingClientRect(), b = op.getBoundingClientRect(); form.style.top = Math.round(a.bottom - b.top + 8) + "px"; }
+      } catch (e) {}
+    }
+    function layoutCtl() {
+      if (!ctl.isConnected) return;
+      var narrow = window.innerWidth <= 560, zc = root.querySelector(".leaflet-control-zoom"), zoomShown = zc && getComputedStyle(zc).display !== "none";
+      ctl.style.left = narrow && !zoomShown ? "8px" : "";
+      ctl.classList.remove("mm-two"); if (ctlBrk.parentNode) ctl.removeChild(ctlBrk);
+      var kids = Array.prototype.slice.call(ctl.children).filter(function (c) { return c.offsetWidth > 0; });
+      var gap = parseFloat(getComputedStyle(ctl).columnGap) || 6, w = kids.map(function (c) { return c.offsetWidth; });
+      var need = w.reduce(function (a, b) { return a + b; }, 0) + gap * Math.max(0, kids.length - 1), over = need > ctl.clientWidth + 1;
+      if (over && kids.length > 2) {
+        var best = 1, bestMax = 1e9, s, k;
+        for (s = 1; s < kids.length; s++) {
+          var ra = 0, rb = 0;
+          for (k = 0; k < s; k++) ra += w[k] + (k ? gap : 0);
+          for (k = s; k < kids.length; k++) rb += w[k] + (k > s ? gap : 0);
+          var mx = Math.max(ra, rb); if (mx < bestMax - 0.5) { bestMax = mx; best = s; }
+        }
+        ctl.insertBefore(ctlBrk, kids[best]); ctl.classList.add("mm-two");
+      }
+      placeChrome();
+    }
+    var lcT = 0; function queueLayout() { cancelAnimationFrame(lcT); lcT = requestAnimationFrame(layoutCtl); }
+    if (window.ResizeObserver) new ResizeObserver(queueLayout).observe(root);
+    window.addEventListener("resize", queueLayout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueLayout);
+    if (window.MutationObserver) new MutationObserver(function () { setTimeout(queueLayout, 140); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    layersBtn.addEventListener("click", function () { setTimeout(placeChrome, 0); });
+    setTimeout(queueLayout, 0); setTimeout(queueLayout, 600);
+
+    /* ================= sacred sites, diocese areas and pilgrim trails ================= */
+    var SAC_ICO = {
+      tomb: '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M7.5 10h9"/></svg>',
+      martyr: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.5c.8 3.2 4.8 5.2 4.8 9.7A4.8 4.8 0 0 1 12 17a4.8 4.8 0 0 1-4.8-4.8c0-2.1 1-3.5 2.2-4.5.1 1.4.8 2.3 1.7 2.6C10.6 7.7 10.9 5 12 2.5z"/></svg>'
+    };
+    function sacSwatch(k) {
+      if (k === "areas") return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 9l5-5 8 2 5 6-3 8-9 2-6-6z" fill="#ba9450" fill-opacity=".4" stroke="#ba9450" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+      return '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="' + (k === "tombs" ? "#ba9450" : "#8a2b2b") + '"/>' +
+        (k === "tombs" ? '<path d="M12 6.5v11M7.5 10.5h9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>' : '<path transform="translate(4.6 4.4) scale(.62)" fill="#fff" d="M12 2.5c.8 3.2 4.8 5.2 4.8 9.7A4.8 4.8 0 0 1 12 17a4.8 4.8 0 0 1-4.8-4.8c0-2.1 1-3.5 2.2-4.5.1 1.4.8 2.3 1.7 2.6C10.6 7.7 10.9 5 12 2.5z"/>') + "</svg>";
+    }
+    function sacredPanelHTML() {
+      var h = "<h4>" + esc(t("trails")) + "</h4>";
+      if (SAC.data) SAC.data.trails.forEach(function (tr) {
+        h += '<button type="button" class="mm-trail-row' + (SAC.trail && SAC.trail.id === tr.id ? " is-on" : "") + '" data-trail="' + esc(tr.id) + '"><span>' + esc(two([tr.en, tr.ml])) + "</span><small>" + tr.stops.length + " " + esc(t("stops")) + "</small></button>";
+      });
+      h += "<h4>" + esc(t("sacred")) + "</h4>";
+      ["tombs", "martyrs", "areas"].forEach(function (k) {
+        h += '<label class="mm-row"><input type="checkbox" data-sac="' + k + '"' + (SAC.on[k] ? " checked" : "") + ">" + sacSwatch(k) + "<span>" + esc(t(k)) + "</span></label>";
+      });
+      if (SAC.on.areas) h += '<p class="mm-note">' + esc(t("areasNote")) + "</p>";
+      return h;
+    }
+    function fmtKm(k) { return (k < 10 ? k.toFixed(1) : String(Math.round(k))) + " " + t("km"); }
+    function sacPopOpts() { return { maxWidth: 340, minWidth: 230, className: "mm-popup", autoPanPaddingTopLeft: [20, 70], autoPanPaddingBottomRight: [20, window.innerWidth <= 560 ? 230 : 120], offset: [0, -8] }; }
+    function dirLink(lat, lon) { return '<a class="o" href="https://www.google.com/maps/dir/?api=1&destination=' + lat + "," + lon + '" target="_blank" rel="noopener">' + esc(t("directions")) + "</a>"; }
+    function sacPopup(kind, g) {
+      var ml = ISML(), nm = function (x) { return ml && x.ml ? x.ml : x.en; };
+      var title = g.map(nm).join(ml ? ", " : " & "), body = "", sub;
+      if (kind === "tombs") sub = [t("tombLbl"), g[0].pop && !ml ? g[0].pop : ""].filter(Boolean).join(" · "); else sub = t("martyrParish");
+      g.forEach(function (x) {
+        if (kind === "tombs") body += "<p><b>" + esc(two(x.who)) + "</b><br>" + esc(t("entombed")) + ": " + esc(x.at) + (x.approx ? ' <span class="mm-none">(' + esc(t("approxLoc")) + ")</span>" : "") + "</p>";
+        else body += "<p><b>" + esc(nm(x)) + "</b><br>" + esc(ml ? x.whenml : x.when) + "</p>";
+      });
+      if (kind === "martyrs") body += '<p class="mm-note">' + esc(g[0].at) + "</p>";
+      return '<div class="mm-ph"><span class="mm-dot" style="background:' + (kind === "tombs" ? "#ba9450" : "#8a2b2b") + '"></span><div><h3>' + esc(title) + '</h3><p class="mm-sub">' + esc(sub) + "</p></div></div>" +
+        '<div class="mm-body">' + body + '</div><div class="mm-pf"><a href="' + esc(g[0].href) + '">' + esc(t("readStory")) + "</a>" + dirLink(g[0].lat, g[0].lon) + "</div>";
+    }
+    function sacMarkers(kind) {
+      var lg = L.layerGroup(), groups = {}, order = [];
+      (kind === "tombs" ? SAC.data.tombs : SAC.data.martyrs).forEach(function (it) { var k = it.lat + "," + it.lon; if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(it); });
+      order.forEach(function (k) {
+        var g = groups[k], m = L.marker([g[0].lat, g[0].lon], { icon: L.divIcon({ className: "mm-sac mm-sac-" + (kind === "tombs" ? "tomb" : "martyr"), html: "<b>" + SAC_ICO[kind === "tombs" ? "tomb" : "martyr"] + "</b>", iconSize: [28, 28], iconAnchor: [14, 14] }), title: g.map(function (x) { return x.en; }).join(" & "), riseOnHover: true, zIndexOffset: 400 });
+        m.bindPopup(function () { return sacPopup(kind, g); }, sacPopOpts());
+        lg.addLayer(m);
+      });
+      return lg;
+    }
+    function sacRefreshAreas() {
+      if (!SAC.areaBy) return;
+      Object.keys(SAC.areaBy).forEach(function (s) { var on = onDio[s] !== false; if (on && !SAC.areaGroup.hasLayer(SAC.areaBy[s])) SAC.areaGroup.addLayer(SAC.areaBy[s]); else if (!on && SAC.areaGroup.hasLayer(SAC.areaBy[s])) SAC.areaGroup.removeLayer(SAC.areaBy[s]); });
+    }
+    function sacAreas(on) {
+      if (!on) { if (SAC.areaGroup) map.removeLayer(SAC.areaGroup); return; }
+      if (SAC.areaGroup) { SAC.areaGroup.addTo(map); sacRefreshAreas(); return; }
+      if (SAC.areaLoading) return; SAC.areaLoading = true;
+      fetch(cfg.sacred.areas || "diocese-areas.json").then(function (r) { return r.json(); }).then(function (fc) {
+        SAC.areaBy = {}; SAC.areaGroup = L.layerGroup();
+        fc.features.forEach(function (f) {
+          var s = f.properties.s, d = DIO[s], c = d ? d[1] : "#4a5d3d";
+          var l = L.geoJSON(f, { pane: "mmAreas", style: { color: c, weight: 1.2, opacity: 0.85, fillColor: c, fillOpacity: 0.4 } });
+          l.eachLayer(function (p) {
+            p.bindTooltip(function () { return dioName(s); }, { sticky: true, direction: "top", opacity: 0.95 });
+            p.bindPopup(function () { return '<div class="mm-ph"><span class="mm-dot" style="background:' + c + '"></span><div><h3>' + esc(dioName(s)) + '</h3><p class="mm-sub">' + esc(t("areaOf")) + '</p></div></div><div class="mm-pf">' + (d && d[4] ? '<a href="' + esc(s) + '">' + esc(t("dpage")) + "</a>" : "") + "</div>"; }, { className: "mm-popup", maxWidth: 300, minWidth: 220 });
+          });
+          SAC.areaBy[s] = l;
+        });
+        SAC.areaLoading = false; if (SAC.on.areas) { SAC.areaGroup.addTo(map); sacRefreshAreas(); }
+      }).catch(function () { SAC.areaLoading = false; });
+    }
+    function sacToggle(k, on) {
+      SAC.on[k] = on;
+      if (k === "areas") sacAreas(on);
+      else { if (on) { if (!SAC.layers[k]) SAC.layers[k] = sacMarkers(k); SAC.layers[k].addTo(map); } else if (SAC.layers[k]) map.removeLayer(SAC.layers[k]); }
+      var st = panel.scrollTop; renderPanel(); panel.scrollTop = st;
+    }
+
+    /* ---- pilgrim trails ---- */
+    function gmapsURL(tr) {
+      var s = tr.stops, f = s[0], l = s[s.length - 1], mid = s.slice(1, -1).map(function (x) { return x.lat + "," + x.lon; }).join("|");
+      return "https://www.google.com/maps/dir/?api=1&origin=" + f.lat + "," + f.lon + "&destination=" + l.lat + "," + l.lon + (mid ? "&waypoints=" + encodeURIComponent(mid) : "") + "&travelmode=driving";
+    }
+    function sacStopPopup(i) {
+      var tr = SAC.trail, s = tr.stops[i], ml = ISML(), story = "";
+      var it = null; [].concat(SAC.data.tombs, SAC.data.martyrs).forEach(function (x) { if (x.id === s.tomb || x.id === s.martyr) it = x; });
+      if (it) story = '<a href="' + esc(it.href) + '">' + esc(t("readStory")) + "</a>";
+      return '<div class="mm-ph"><span class="mm-dot" style="background:#ba9450"></span><div><h3>' + esc(ml && s.ml ? s.ml : s.n) + '</h3><p class="mm-sub">' + esc(t("stop") + " " + (i + 1) + " " + t("of") + " " + tr.stops.length) + "</p></div></div>" +
+        '<div class="mm-body">' + (s.sub ? "<p><b>" + esc(ml ? s.subml : s.sub) + "</b></p>" : "") + (s.approx ? '<p class="mm-none">' + esc(t("approxLoc")) + "</p>" : "") + '</div><div class="mm-pf">' + story + dirLink(s.lat, s.lon) + "</div>";
+    }
+    function sacCard() {
+      var tr = SAC.trail, c = SAC.card; if (!c) return; if (!tr) { c.hidden = true; return; }
+      var ml = ISML(), min = c.classList.contains("is-min");
+      var h = '<div class="mm-trail-h"><h3>' + esc(ml ? tr.ml : tr.en) + '</h3><button type="button" data-tc="min" aria-label="' + esc(t("collapse")) + '">' + (min ? "+" : "–") + '</button><button type="button" data-tc="close" aria-label="' + esc(t("endTrail")) + '">×</button></div><div class="mm-trail-b">';
+      h += '<p class="mm-trail-p">' + esc(ml ? tr.blurbml : tr.blurb) + "</p>";
+      tr.stops.forEach(function (s, i) {
+        h += '<div class="mm-ts" data-stop="' + i + '" tabindex="0" role="button"><i>' + (i + 1) + "</i><span>" + esc(ml && s.ml ? s.ml : s.n) + (s.sub ? "<em>" + esc(ml ? s.subml : s.sub) + "</em>" : "") + "</span></div>";
+        if (i < tr.stops.length - 1) h += '<div class="mm-leg">' + (SAC.legs ? "≈ " + fmtKm(SAC.legs[i]) : "…") + "</div>";
+      });
+      var tot = SAC.legs ? SAC.legs.reduce(function (a, b) { return a + b; }, 0) : null;
+      h += '<p class="mm-trail-t">' + esc(t("total")) + (tot != null ? ": ≈ " + fmtKm(tot) : "") + '</p><p class="mm-trail-n">' + esc(SAC.legs ? (SAC.road ? t("byRoad") : t("straight")) : t("routing")) + "</p></div>";
+      h += '<div class="mm-trail-f"><a class="p" href="' + esc(gmapsURL(tr)) + '" target="_blank" rel="noopener">' + esc(t("navigate")) + '</a><button type="button" data-tc="print">' + esc(t("printRoute")) + "</button></div>";
+      c.innerHTML = h; c.hidden = false;
+    }
+    function sacRoute(tr) {
+      var token = ++SAC.tok, coords = tr.stops.map(function (s) { return s.lon + "," + s.lat; }).join(";");
+      var ctrl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 9000);
+      function fallback() {
+        if (token !== SAC.tok) return;
+        SAC.legs = tr.stops.slice(1).map(function (s, i) { return dist(tr.stops[i].lat, tr.stops[i].lon, s.lat, s.lon); }); SAC.road = false; sacCard();
+      }
+      fetch("https://router.project-osrm.org/route/v1/driving/" + coords + "?overview=full&geometries=geojson", ctrl ? { signal: ctrl.signal } : {})
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          clearTimeout(to); if (token !== SAC.tok) return;
+          var rt = j && j.routes && j.routes[0]; if (!rt || !rt.legs || rt.legs.length !== tr.stops.length - 1) { fallback(); return; }
+          SAC.legs = rt.legs.map(function (l) { return l.distance / 1000; }); SAC.road = true;
+          var ll = rt.geometry.coordinates.map(function (c) { return [c[1], c[0]]; });
+          if (SAC.line) SAC.tg.removeLayer(SAC.line);
+          L.polyline(ll, { color: "#fff", weight: 8, opacity: 0.85, lineCap: "round", lineJoin: "round", interactive: false }).addTo(SAC.tg);
+          SAC.line = L.polyline(ll, { color: "#ba9450", weight: 4.5, opacity: 1, lineCap: "round", lineJoin: "round", interactive: false }).addTo(SAC.tg);
+          SAC.markersLayer && SAC.markersLayer.bringToFront && 0; sacCard();
+        }).catch(function () { clearTimeout(to); fallback(); });
+    }
+    function sacEndTrail(silent) {
+      SAC.tok++; if (SAC.tg) { map.removeLayer(SAC.tg); SAC.tg = null; }
+      SAC.trail = null; SAC.legs = null; SAC.road = false; SAC.line = null; SAC.stopMarkers = [];
+      if (SAC.card) { SAC.card.hidden = true; SAC.card.classList.remove("is-min"); }
+      if (!silent) { var st = panel.scrollTop; renderPanel(); panel.scrollTop = st; }
+    }
+    function sacTrail(id) {
+      if (!SAC.data) return;
+      if (SAC.trail && SAC.trail.id === id) { sacEndTrail(false); return; }
+      var tr = SAC.data.trails.filter(function (x) { return x.id === id; })[0]; if (!tr) return;
+      sacEndTrail(true); SAC.trail = tr; SAC.legs = null; SAC.road = false;
+      panel.hidden = true; layersBtn.setAttribute("aria-expanded", "false"); map.closePopup();
+      var g = SAC.tg = L.layerGroup().addTo(map), pts = tr.stops.map(function (s) { return [s.lat, s.lon]; });
+      SAC.line = L.polyline(pts, { color: "#ba9450", weight: 3, opacity: 0.9, dashArray: "6 8", interactive: false }).addTo(g);
+      SAC.stopMarkers = tr.stops.map(function (s, i) {
+        var m = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "mm-tn", html: "<b>" + (i + 1) + "</b>", iconSize: [26, 26], iconAnchor: [13, 13] }), title: s.n, zIndexOffset: 800 });
+        m.bindPopup(function () { return sacStopPopup(i); }, sacPopOpts()); g.addLayer(m); return m;
+      });
+      sacCard();
+      var wide = root.clientWidth > 700, ch = SAC.card.offsetHeight || 220;
+      try { map.fitBounds(L.latLngBounds(pts).pad(0.18), { paddingTopLeft: [wide ? 400 : 14, 70], paddingBottomRight: [14, wide ? 24 : ch + 14], maxZoom: 13 }); } catch (e) {}
+      sacRoute(tr);
+    }
+    function sacFocusStop(i) {
+      var tr = SAC.trail; if (!tr) return; var s = tr.stops[i], m = SAC.stopMarkers[i], wide = root.clientWidth > 700;
+      map.once("moveend", function () { m.openPopup(); });
+      map.flyTo([s.lat, s.lon], Math.max(map.getZoom(), 14), { duration: 0.8 });
+    }
+    function sacPrint() {
+      var tr = SAC.trail; if (!tr) return; var ml = ISML(), w = window.open("", "_blank"); if (!w) return;
+      var rows = tr.stops.map(function (s, i) {
+        return '<tr><td class="n">' + (i + 1) + "</td><td><b>" + esc(ml && s.ml ? s.ml : s.n) + "</b>" + (s.sub ? "<br><i>" + esc(ml ? s.subml : s.sub) + "</i>" : "") + (s.approx ? "<br><small>" + esc(t("approxLoc")) + "</small>" : "") +
+          "<br><small>" + s.lat.toFixed(5) + ", " + s.lon.toFixed(5) + '</small></td><td class="d">' + (i && SAC.legs ? "≈ " + fmtKm(SAC.legs[i - 1]) : "") + "</td></tr>";
+      }).join("");
+      var tot = SAC.legs ? SAC.legs.reduce(function (a, b) { return a + b; }, 0) : null;
+      w.document.write('<!doctype html><html lang="' + (ml ? "ml" : "en") + '"><head><meta charset="utf-8"><title>' + esc(ml ? tr.ml : tr.en) + ' — Malankara Map</title><style>body{font:15px/1.5 Georgia,"Noto Serif Malayalam",serif;color:#10140d;max-width:720px;margin:32px auto;padding:0 20px}h1{font-weight:400;font-size:28px;margin:0 0 4px}.sub{color:#7c6a4a;font-style:italic;margin:0 0 20px}p{margin:0 0 14px}table{width:100%;border-collapse:collapse}td{padding:10px 8px;border-top:1px solid #d9d4c4;vertical-align:top}td.n{width:34px;font:700 14px Arial,sans-serif;color:#ba9450}td.d{width:90px;text-align:right;font:600 13px Arial,sans-serif;white-space:nowrap}small{color:#777;font:12px Arial,sans-serif}.foot{margin-top:20px;font:12px Arial,sans-serif;color:#666}@media print{body{margin:0}}</style></head><body><h1>' +
+        esc(ml ? tr.ml : tr.en) + '</h1><p class="sub">' + esc(ml ? tr.blurbml : tr.blurb) + "</p><table>" + rows + "</table>" +
+        (tot != null ? '<p style="margin-top:14px"><b>' + esc(t("total")) + ": ≈ " + fmtKm(tot) + "</b> — " + esc(SAC.road ? t("byRoad") : t("straight")) + "</p>" : "") +
+        '<p class="foot">' + esc(gmapsURL(tr)) + "<br>malankaramap.com</p></body></html>");
+      w.document.close(); w.focus(); setTimeout(function () { try { w.print(); } catch (e) {} }, 400);
+    }
+    function sacInit() {
+      map.createPane("mmAreas").style.zIndex = 240;
+      var card = SAC.card = document.createElement("div"); card.className = "mm-trail"; card.hidden = true; card.setAttribute("role", "region"); root.appendChild(card);
+      ["mousedown", "dblclick", "wheel", "touchstart", "click"].forEach(function (ev) { L.DomEvent.on(card, ev, L.DomEvent.stopPropagation); });
+      card.addEventListener("click", function (ev) {
+        var b = ev.target.closest && ev.target.closest("[data-tc]"), s = ev.target.closest && ev.target.closest("[data-stop]");
+        if (b) { var a = b.getAttribute("data-tc"); if (a === "close") sacEndTrail(false); else if (a === "min") { card.classList.toggle("is-min"); sacCard(); } else if (a === "print") sacPrint(); }
+        else if (s) sacFocusStop(+s.getAttribute("data-stop"));
+      });
+      card.addEventListener("keydown", function (ev) { var s = ev.key === "Enter" && ev.target.getAttribute && ev.target.getAttribute("data-stop"); if (s != null && s !== false) sacFocusStop(+s); });
+      panel.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("[data-trail]"); if (b) sacTrail(b.getAttribute("data-trail")); });
+      fetch(cfg.sacred.data || "map-pilgrimage.json").then(function (r) { return r.json(); }).then(function (d) { SAC.data = d; renderPanel(); }).catch(function () {});
+    }
+    if (SAC) sacInit();
     if (cfg.nearest !== false) {
       var nbtn = document.createElement("button"); nbtn.type = "button"; nbtn.className = "mm-btn"; nearBtn = nbtn; nbtn.textContent = t("near"); ctl.insertBefore(nbtn, layersBtn);
       nbtn.addEventListener("click", function () {
