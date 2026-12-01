@@ -6299,6 +6299,29 @@ html.dark #globe.tls--v1 .tls-stage{--tlb:rgba(255,255,255,.1)}
 html.tls-noscroll,html.tls-noscroll body{overflow:hidden!important}
 .tls-full .tls-ctl{top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
 </style>
+<style id="tls-mobile-fix">
+/* Phones and tablets: the entries box grows (see place() in the timeline script) so the whole current entry fits.
+   The top fade is short here, so it no longer washes out the first lines of an entry. Desktop is untouched. */
+@media(max-width:1023px){
+  #globe.tls--v1 .tls-ledger-vp{
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 40px),transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 40px),transparent 100%);
+    transition:height .3s cubic-bezier(.2,.7,.2,1)}
+  #globe.tls--v1 .tls-ledger-vp.is-scrolled{
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 40px),transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 40px),transparent 100%)}
+}
+@media(max-width:1023px){
+  #globe.tls--v1 .tls-item.is-now.tls-fit .tx{font-size:15px;line-height:1.45}
+  #globe.tls--v1 .tls-item.is-now.tls-fit2 .tx{font-size:13.5px;line-height:1.4}
+}
+@media(max-width:1023px){
+  #globe.tls--v1 .tls-copy.tls-tight .tls-year{font-size:32px;white-space:nowrap}
+  #globe.tls--v1 .tls-copy.tls-tight .tls-place{display:none}
+  #globe.tls--v1 .tls-item.is-now.tls-fit3 .tx{font-size:12.5px;line-height:1.35}
+}
+@media(max-width:1023px) and (prefers-reduced-motion:reduce){#globe.tls--v1 .tls-ledger-vp{transition:none}}
+</style>
 <style id="layout-unify">
 /* one content width and one vertical rhythm for every block on the page */
 :root{--cw:72rem;--gx:20px;--sy:56px}
@@ -9110,17 +9133,34 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
     li.appendChild(yr); li.appendChild(tx); frag.appendChild(li); items.push(li);
   });
   ledger.appendChild(frag);
-  var tops = [], hs = [];
-  function measure() {
-    var i; for (i = 0; i < N; i++) tops[i] = items[i].offsetTop;
-    items.forEach(function (it) { it.classList.add('is-now'); });
-    for (i = 0; i < N; i++) hs[i] = items[i].offsetHeight;
-    items.forEach(function (it) { it.classList.remove('is-now'); });
-    if (cur >= 0) place(cur);
-  }
+  /* The current entry is measured live (it already carries .is-now). The old version restyled all ~500 entries on every
+     window resize, which froze phones when the full-screen button was pressed, and it also stripped .is-now from the
+     current entry. Resize bursts are now merged into one pass. */
+  var mqSmall = window.matchMedia ? window.matchMedia('(max-width: 1023px)') : null, measureQ = 0;
+  function measure() { if (cur >= 0) place(cur); }
+  function measureSoon() { if (measureQ) return; measureQ = requestAnimationFrame(function () { measureQ = 0; measure(); }); }
+  var fitEl = null;
   function place(i) {
-    /* never push the list down: early events sit at the top instead of floating at the bottom of an empty box */
-    var ty = Math.min(0, Math.round(vp.clientHeight * 0.58 - (tops[i] + hs[i])));
+    var it = items[i], ty, top, h;
+    if (fitEl) { fitEl.classList.remove('tls-fit', 'tls-fit2', 'tls-fit3'); fitEl = null; }
+    vp.parentNode.classList.remove('tls-tight');
+    top = it.offsetTop; h = it.offsetHeight;
+    if (mqSmall && mqSmall.matches) {
+      /* phones and tablets: grow the box to fit the whole current entry, with its first line just below the fade */
+      var TOP = 22, PEEK = 40, copy = vp.parentNode, chrome = copy.offsetHeight - vp.offsetHeight;
+      var maxH = Math.max(156, stage.clientHeight - 104 - 60 - chrome);
+      /* an entry that is still too long for the largest box (long Malayalam ones on small phones) steps its text down a size or two */
+      if (TOP + h > maxH) { it.classList.add('tls-fit'); fitEl = it; h = it.offsetHeight; if (TOP + h > maxH) { it.classList.add('tls-fit2'); h = it.offsetHeight; } }
+      /* last resort on very small screens: a smaller year gives the entry more room */
+      if (TOP + h > maxH) { copy.classList.add('tls-tight'); maxH = Math.max(156, stage.clientHeight - 104 - 60 - (copy.offsetHeight - vp.offsetHeight)); h = it.offsetHeight;
+        if (TOP + h > maxH) { it.classList.add('tls-fit3'); fitEl = it; h = it.offsetHeight; } }
+      vp.style.height = Math.max(156, Math.min(maxH, TOP + h + PEEK)) + 'px';
+      ty = Math.min(0, TOP - top);
+    } else {
+      if (vp.style.height) vp.style.height = '';
+      /* never push the list down: early events sit at the top instead of floating at the bottom of an empty box */
+      ty = Math.min(0, Math.round(vp.clientHeight * 0.58 - (top + h)));
+    }
     vp.classList.toggle('is-scrolled', ty < 0);
     ledger.style.transform = 'translate3d(0,' + ty + 'px,0)';
   }
@@ -9399,7 +9439,9 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
     new IntersectionObserver(function (es) { if (es[0].isIntersecting) startMap(); }, { rootMargin: '700px 0px' }).observe(stage);
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(stage);
   } else { visible = true; startMap(); }
-  window.addEventListener('resize', function () { measure(); }, { passive: true });
+  window.addEventListener('resize', measureSoon, { passive: true });
+  /* full screen, rotation and the browser bar change the box without always firing a window resize */
+  if (window.ResizeObserver) new ResizeObserver(measureSoon).observe(stage);
   window.addEventListener('load', measure);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   if (window.MutationObserver) new MutationObserver(function () { measure(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
@@ -9686,15 +9728,24 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
   function on(){return st.classList.contains('tls-full');}
   function native(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
   function label(){if(!fb)return;var o=on(),t=ml()?(o?'പൂർണ്ണ സ്ക്രീൻ അടയ്ക്കുക':'പൂർണ്ണ സ്ക്രീൻ'):(o?'Exit full screen':'Full screen');fb.title=t;fb.setAttribute('aria-label',t);}
-  function settle(){[0,250,650].forEach(function(d){setTimeout(function(){try{if(T&&T.map)T.map.resize();}catch(e){}},d);});}
+  /* the map only needs a resize once the new size has settled (it also tracks its own container); every forced resize re-lays-out the whole page */
+  function settle(){
+    var go=function(){try{if(T&&T.map)T.map.resize();}catch(e){}};
+    requestAnimationFrame(function(){requestAnimationFrame(go);});setTimeout(go,450);
+  }
+  /* while the box is pinned to the screen it leaves the page flow; a spacer of the same height keeps everything below
+     in place, so the page does not re-layout or jump (that re-layout was most of the freeze on phones) */
+  var ph=null;
+  function hold(){if(ph||!st.parentNode)return;ph=document.createElement('div');ph.setAttribute('aria-hidden','true');ph.style.cssText='height:'+st.offsetHeight+'px;pointer-events:none';st.parentNode.insertBefore(ph,st);}
+  function release(){if(ph&&ph.parentNode)ph.parentNode.removeChild(ph);ph=null;}
   function enter(){
-    if(on())return;st.classList.add('tls-full');document.documentElement.classList.add('tls-noscroll');
+    if(on())return;hold();st.classList.add('tls-full');document.documentElement.classList.add('tls-noscroll');
     try{history.pushState({tlsFull:1},'');}catch(e){}
     try{var rq=st.requestFullscreen||st.webkitRequestFullscreen;if(rq){var p=rq.call(st);if(p&&p.catch)p.catch(function(){});}}catch(e){}
     label();settle();
   }
   function leave(fromHistory){
-    if(!on())return;st.classList.remove('tls-full');document.documentElement.classList.remove('tls-noscroll');
+    if(!on())return;st.classList.remove('tls-full');document.documentElement.classList.remove('tls-noscroll');release();
     try{if(native())(document.exitFullscreen||document.webkitExitFullscreen).call(document);}catch(e){}
     if(!fromHistory){try{if(history.state&&history.state.tlsFull)history.back();}catch(e){}}
     label();settle();
