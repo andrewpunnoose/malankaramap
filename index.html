@@ -6383,7 +6383,40 @@ html[lang=ml] body #numbers .pop3-lg b small{font-family:Inter,system-ui,sans-se
 html body .pop3-ledger a{padding-left:14px!important;padding-right:14px!important;margin-left:-14px!important;margin-right:-14px!important;border-radius:10px;border-bottom:0!important;background:linear-gradient(var(--p3l),var(--p3l)) 14px 100%/calc(100% - 28px) 1px no-repeat}
 html body .pop3-ledger a::after{left:14px;max-width:calc(100% - 28px)}
 html body .clg-list a{padding-left:14px!important;padding-right:14px!important;margin-left:-14px!important;margin-right:-14px!important;border-radius:10px}
-</style></head>
+</style>
+<style id="hero-dark-photo-fix">
+/* Dark mode hero: show the real photo (same image as light mode), evenly lit, with a
+   symmetrical soft vignette instead of the old diagonal fade that buried one side. */
+html.dark #hero .hero-photo--night{
+  background-image:url('hero-day.jpg')!important;
+  background-repeat:no-repeat!important;
+  background-size:cover!important;
+  background-position:center 38%!important;
+  background-blend-mode:normal!important;
+  filter:brightness(.9) contrast(1.04) saturate(1.04)!important;
+}
+html.dark #hero .hero-scrim{
+  background:
+    radial-gradient(130% 110% at 50% 42%,rgba(17,24,39,0) 52%,rgba(17,24,39,.34) 100%),
+    linear-gradient(180deg,rgba(17,24,39,.10) 0%,rgba(17,24,39,0) 30%,rgba(17,24,39,.10) 70%,rgba(17,24,39,.42) 100%)!important;
+}
+@media(min-width:640px){
+  html.dark #hero .glass-hero-panel{
+    background:linear-gradient(145deg,rgba(14,20,34,.40) 0%,rgba(14,20,34,.32) 50%,rgba(14,20,34,.40) 100%)!important;
+    background-image:linear-gradient(145deg,rgba(14,20,34,.40) 0%,rgba(14,20,34,.32) 50%,rgba(14,20,34,.40) 100%)!important;
+    -webkit-backdrop-filter:blur(7px) saturate(112%)!important;backdrop-filter:blur(7px) saturate(112%)!important;
+  }
+}
+@media(max-width:639px){
+  html.dark #hero .hero-photo--night{background-position:center 60%!important}
+  html.dark #hero .hero-scrim{
+    background:
+      radial-gradient(140% 100% at 50% 55%,rgba(17,24,39,0) 55%,rgba(17,24,39,.26) 100%),
+      linear-gradient(180deg,rgba(14,20,34,.62) 0%,rgba(14,20,34,.38) 34%,rgba(14,20,34,.06) 64%,rgba(14,20,34,.34) 100%)!important;
+  }
+}
+</style>
+</head>
 <body class="bg-ivory dark:bg-midnight text-body dark:text-ivory/85 font-sans transition-colors duration-300">
   <a href="#hero" class="skip-link" data-en="Skip to content" data-ml="ഉള്ളടക്കത്തിലേക്ക് പോകുക">Skip to content</a>
   <div id="loadVeil" class="load-veil" aria-hidden="true">
