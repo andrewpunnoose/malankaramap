@@ -6331,6 +6331,23 @@ html.tls-noscroll,html.tls-noscroll body{overflow:hidden!important}
 /* closing credits: the hairline sits at the standard section gap, then the card follows at the standard heading-to-content gap */
 .url-wrap>div{margin-top:0!important;padding-top:28px!important}
 </style>
+<style id="polish-8">
+/* one gap everywhere: hero > map > calendar > numbers > timeline > clergy > credits */
+#map{padding-top:var(--sy)!important;padding-bottom:0!important;position:relative}
+#map>p{position:absolute!important;left:0;right:0;top:calc(100% + 10px);margin:0!important;line-height:1.3!important}
+#mainContent #numbers,#mainContent #today ~ #numbers{padding-top:var(--sy)!important}
+#mainContent .url-wrap,#mainContent #clergy ~ .url-wrap{padding-top:var(--sy)!important;padding-bottom:var(--sy)!important}
+/* credits card: no hairline above it */
+.url-wrap>div,.url-wrap>.credits-wrap{border-top:0!important;padding-top:0!important;margin-top:0!important}
+/* estimated-membership dot stays still */
+.pop3-live{animation:none!important;box-shadow:none!important}
+/* timeline full-screen button: same look as the other map buttons (light and dark) */
+#globe .tls-fsb,.tls-fsb{width:38px;height:38px;margin-left:8px;padding:0;border-radius:999px;box-sizing:border-box;color:#3a4333;background:rgba(247,245,238,.96);border:1px solid rgba(255,255,255,.6);box-shadow:0 6px 18px -6px rgba(16,20,13,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+#globe .tls-fsb:hover,.tls-fsb:hover{background:#fff}
+html.dark #globe .tls-fsb,html.dark .tls-fsb{color:#e5e7eb;background:rgba(31,41,55,.96);border-color:rgba(247,245,238,.12)}
+html.dark #globe .tls-fsb:hover,html.dark .tls-fsb:hover{background:#374151}
+@media(max-width:640px){#globe .tls-fsb,.tls-fsb{width:34px;height:34px}}
+</style>
 </head>
 <body class="bg-ivory dark:bg-midnight text-body dark:text-ivory/85 font-sans transition-colors duration-300">
   <a href="#hero" class="skip-link" data-en="Skip to content" data-ml="ഉള്ളടക്കത്തിലേക്ക് പോകുക">Skip to content</a>
@@ -7120,7 +7137,6 @@ html[lang=ml] #mainContent section [class*="tracking-["] { letter-spacing: norma
         <h1 class="hero-in d2 font-serif font-normal text-[36px] leading-[1.08] sm:text-5xl md:text-6xl lg:text-[64px] tracking-tight text-ink dark:text-ivory mb-5 sm:mb-7" data-en-html="The Church,&lt;br&gt;&lt;em class=&quot;not-italic text-sage-dark dark:text-sage&quot;&gt;mapped&lt;/em&gt;." data-ml-html="സഭ,&lt;br&gt;&lt;em class=&quot;not-italic text-sage-dark dark:text-sage&quot;&gt;ഭൂപടത്തിൽ&lt;/em&gt;">The Church,<br>
         <em class="not-italic text-sage-dark dark:text-sage">mapped</em>.</h1>
         <p class="hero-in d3 font-serif text-[15px] sm:text-base md:text-[17px] text-body/90 dark:text-ivory/65 max-w-lg mx-auto leading-relaxed" data-en="A comprehensive reference and database on the Malankara Orthodox Syrian Church: its dioceses, institutions, clergy and history." data-ml="മലങ്കര ഓർത്തഡോക്സ് സുറിയാനി സഭയെക്കുറിച്ചുള്ള സമഗ്രമായ ആധാരഗ്രന്ഥവും വിവരശേഖരവും: ഭദ്രാസനങ്ങൾ, സ്ഥാപനങ്ങൾ, വൈദികർ, ചരിത്രം.">A comprehensive reference and database on the Malankara Orthodox Syrian Church: its dioceses, institutions, clergy and history.</p>
-        <p class="hero-in d3 hero-quiet mt-3 font-serif text-[13px] sm:text-sm text-body/70 dark:text-ivory/55" data-en-html="New here? &lt;a href=&quot;welcome&quot;&gt;Start with an introduction&lt;/a&gt;, or &lt;a href=&quot;history&quot;&gt;read the history&lt;/a&gt;." data-ml-html="ആദ്യമായാണോ? &lt;a href=&quot;welcome&quot;&gt;ഒരു ആമുഖത്തോടെ തുടങ്ങാം&lt;/a&gt;, അല്ലെങ്കിൽ &lt;a href=&quot;history&quot;&gt;ചരിത്രം വായിക്കാം&lt;/a&gt;.">New here? <a href="welcome">Start with an introduction</a>, or <a href="history">read the history</a>.</p>
         <div class="hero-in d4 hero-thread"></div>
       </div>
     </section>
@@ -7248,9 +7264,6 @@ html[lang="ml"] .tdc .tdc-h,html[lang="ml"] .tdc .tdc-t,html[lang="ml"] .tdc .td
 html[lang="ml"] .tdc .tdc-t{line-height:1.65}
 html[lang="ml"] .tdc .tdc-mon,html[lang="ml"] .tdc .tdc-wd{line-height:1.55}
 html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
-#today ~ #numbers{padding-top:2.25rem!important}
-#clergy ~ .url-wrap{padding-top:3rem!important}
-@media (min-width:1024px){#today ~ #numbers{padding-top:2.25rem!important}}
 @media (max-width:860px){
   #today.tdc{padding-left:0!important;padding-right:0!important}
   .tdc-card{grid-template-columns:minmax(0,1fr);border-radius:0;border-left:0;border-right:0;box-shadow:none}
@@ -7355,7 +7368,6 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
     }();
     </script>
     <section class="pop3 sec-tight" id="numbers">
-  <div class="pop3-head reveal"><h2 class="font-serif font-normal text-ink dark:text-ivory" data-en="A Communion, in Numbers" data-ml="ഒരു സഭാ കൂട്ടായ്മ, സംഖ്യകളിൽ">A Communion, in Numbers</h2></div>
   <div class="pop3-bw reveal"><div class="pop3-band bg-ivory dark:bg-charcoal border border-line dark:border-white/10" id="popBand">
     <div class="pop3-eyebrow"><i class="pop3-live" aria-hidden="true"></i><span data-en="Estimated Global Membership" data-ml="ആഗോള അംഗസംഖ്യ">Estimated Global Membership</span></div>
     <div class="pop3-row">
@@ -7396,7 +7408,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
   @media(min-width:640px){.pop3-head,.pop3-bw{padding-left:32px;padding-right:32px}}
   .pop3-band{border-radius:1rem;padding:clamp(22px,3.2vw,40px)}
   .pop3-eyebrow{display:flex;align-items:center;gap:10px;font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--p3m)}
-  .pop3-live{width:7px;height:7px;border-radius:50%;background:var(--p3k);animation:pop3p 2.6s ease-out infinite}
+  .pop3-live{width:7px;height:7px;border-radius:50%;background:var(--p3k);animation:none}
   @keyframes pop3p{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--p3k) 55%,transparent)}80%,100%{box-shadow:0 0 0 9px transparent}}
   .pop3-row{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px 24px;margin-top:14px}
   .pop3-odo{display:flex;font-family:Marcellus,Georgia,serif;font-size:clamp(44px,8.6vw,96px);line-height:1;letter-spacing:-.01em;color:var(--p3i);min-height:1em}
@@ -7547,7 +7559,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
     </div>
     <!-- NOTE: Keep these institution-type boxes sorted by count, highest first. Whenever institution counts are updated on the site, re-sort this list to match. -->
     <section class="px-5 sm:px-8 sec-tight-y max-w-6xl mx-auto url-wrap">
-      <div class="sm:mt-12 pt-10 border-t border-line dark:border-white/10" style="margin-top:2.5rem">
+      <div class="credits-wrap" style="margin-top:0">
         <div class="premium-card texture-paper rounded-2xl border border-gold/25 shadow-soft px-6 py-10 sm:px-9 sm:py-10">
           <div class="icon-credit">
             <img class="icon-credit__img" src="icon-saints.png" alt="" aria-hidden="true" loading="lazy">
