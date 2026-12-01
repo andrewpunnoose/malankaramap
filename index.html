@@ -6348,6 +6348,13 @@ html.dark #globe .tls-fsb,html.dark .tls-fsb{color:#e5e7eb;background:rgba(31,41
 html.dark #globe .tls-fsb:hover,html.dark .tls-fsb:hover{background:#374151}
 @media(max-width:640px){#globe .tls-fsb,.tls-fsb{width:34px;height:34px}}
 </style>
+<style id="ml-fixes-2">
+/* Malayalam: timeline + clergy subtitles and the map loader use the same Malayalam font as the rest of the page */
+html[lang=ml] body #globe .tls-sub,html[lang=ml] body #globe .tls-sub *,html[lang=ml] body #clergy .tls-sub,html[lang=ml] body #clergy .tls-sub *,html[lang=ml] body #mapLoader p,html[lang=ml] body #mapLoader p.font-serif.italic{font-family:MMNum,Arima,serif!important}
+/* Malayalam: big numbers use Marcellus exactly like English (membership total, institution counts, clergy counts) */
+html[lang=ml] body #numbers .pop3-odo,html[lang=ml] body #numbers .pop3-odo *,html[lang=ml] body #numbers .pop3-ledger .n,html[lang=ml] body #clergy .count-num,html[lang=ml] body #clergy .count-num *{font-family:Marcellus,Georgia,serif!important}
+html[lang=ml] body #numbers .pop3-lg b small{font-family:Inter,system-ui,sans-serif!important}
+</style>
 </head>
 <body class="bg-ivory dark:bg-midnight text-body dark:text-ivory/85 font-sans transition-colors duration-300">
   <a href="#hero" class="skip-link" data-en="Skip to content" data-ml="ഉള്ളടക്കത്തിലേക്ക് പോകുക">Skip to content</a>
@@ -7282,7 +7289,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
   var M={en:['January','February','March','April','May','June','July','August','September','October','November','December'],ml:['ജനുവരി','ഫെബ്രുവരി','മാർച്ച്','ഏപ്രിൽ','മേയ്','ജൂൺ','ജൂലൈ','ഓഗസ്റ്റ്','സെപ്റ്റംബർ','ഒക്ടോബർ','നവംബർ','ഡിസംബർ']};
   var W={en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ml:['ഞായർ','തിങ്കൾ','ചൊവ്വ','ബുധൻ','വ്യാഴം','വെള്ളി','ശനി']};
   var C={liturgical_year:'#6B8259',feasts_saints:'#BA9450',fathers:'#A0674D',church_life:'#4F7F8C',national:'#8A93A3'};
-  var T={eyebrow:['Today in the Church','ഇന്ന് സഭയിൽ'],head:['Observed <em>today</em>','ഇന്ന് <em>ആചരിക്കുന്നവ</em>'],none:['No feasts or commemorations are listed for today.','ഇന്നത്തേക്ക് പെരുന്നാളുകളോ ഓർമ്മകളോ പട്ടികയിലില്ല.'],more:['more','കൂടി'],all:['See all of today →','ഇന്നത്തെ എല്ലാം കാണുക →'],up:['Coming up','വരുന്നവ'],open:['The Liturgical Year →','ആരാധനാ വർഷം →'],ended:['The {y} calendar has ended. Browse it any time.','{y}-ലെ പഞ്ചാംഗം അവസാനിച്ചു. എപ്പോൾ വേണമെങ്കിലും കാണാം.'],start:['The 2026 calendar begins on 1 January.','2026-ലെ പഞ്ചാംഗം ജനുവരി 1-ന് ആരംഭിക്കുന്നു.']};
+  var T={eyebrow:['Today','ഇന്ന്'],head:['Observed <em>today</em>','ഇന്ന് <em>ആചരിക്കുന്നവ</em>'],none:['No feasts or commemorations are listed for today.','ഇന്നത്തേക്ക് പെരുന്നാളുകളോ ഓർമ്മകളോ പട്ടികയിലില്ല.'],more:['more','കൂടി'],all:['See all of today →','ഇന്നത്തെ എല്ലാം കാണുക →'],up:['Coming up','വരുന്നവ'],open:['The Liturgical Year →','ആരാധനാ വർഷം →'],ended:['The {y} calendar has ended. Browse it any time.','{y}-ലെ പഞ്ചാംഗം അവസാനിച്ചു. എപ്പോൾ വേണമെങ്കിലും കാണാം.'],start:['The 2026 calendar begins on 1 January.','2026-ലെ പഞ്ചാംഗം ജനുവരി 1-ന് ആരംഭിക്കുന്നു.']};
   var D=null,L=null,SYN={x:[],m:{},ml:null};
   function teaser(it){var i=SYN.m[it.id];if(i==null)return '';var l=lg(),ml=l==='ml'&&SYN.ml&&SYN.ml[i],s=(ml||SYN.x[i]||'').replace(/\*/g,'');return s?'<span class="tdc-s" lang="'+(ml?'ml':'en')+'">'+esc(s)+'</span>':'';}
   function lg(){return document.documentElement.getAttribute('lang')==='ml'?'ml':'en';}
