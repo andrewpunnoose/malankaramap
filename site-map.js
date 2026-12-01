@@ -724,12 +724,12 @@
       var title = g.map(nm).join(ml ? ", " : " & "), body = "", sub;
       if (kind === "tombs") sub = [t("tombLbl"), g[0].pop && !ml ? g[0].pop : ""].filter(Boolean).join(" · "); else sub = t("martyrParish");
       g.forEach(function (x) {
-        if (kind === "tombs") body += "<p><b>" + esc(two(x.who)) + "</b><br>" + esc(t("entombed")) + ": " + esc(ml && x.atml ? x.atml : x.at) + (x.approx ? ' <span class="mm-none">(' + esc(t("approxLoc")) + ")</span>" : "") + "</p>";
+        if (kind === "tombs") body += "<p><b>" + esc(two(x.who)) + "</b><br>" + esc(t("entombed")) + ": " + esc(ml && x.atml ? x.atml : x.at) + (x.approx ? ' <span class="mm-none">(' + esc(t("approxLoc")) + ")</span>" : "") + (x.note ? '<br><span class="mm-none">' + esc(ml && x.noteml ? x.noteml : x.note) + "</span>" : "") + (x.occ ? '<br><span class="mm-flag">' + esc(t("occ")) + "</span>" : "") + "</p>";
         else body += "<p><b>" + esc(nm(x)) + "</b><br>" + esc(ml ? x.whenml : x.when) + "</p>";
       });
       if (kind === "martyrs") body += '<p class="mm-note">' + esc(ml && g[0].atml ? g[0].atml : g[0].at) + "</p>";
       return '<div class="mm-ph"><span class="mm-dot" style="background:' + (kind === "tombs" ? "#ba9450" : "#8a2b2b") + '"></span><div><h3>' + esc(title) + '</h3><p class="mm-sub">' + esc(sub) + "</p></div></div>" +
-        '<div class="mm-body">' + body + '</div><div class="mm-pf"><a href="' + esc(g[0].href) + '">' + esc(t("readStory")) + "</a>" + dirLink(g[0].lat, g[0].lon) + "</div>";
+        '<div class="mm-body">' + body + '</div><div class="mm-pf">' + (g[0].href ? '<a href="' + esc(g[0].href) + '">' + esc(t("readStory")) + "</a>" : "") + dirLink(g[0].lat, g[0].lon) + "</div>";
     }
     function sacMarkers(kind) {
       var lg = L.layerGroup(), groups = {}, order = [];
@@ -743,8 +743,8 @@
     }
     function sacToggle(k, on) {
       SAC.on[k] = on;
-      { if (on) { if (!SAC.layers[k]) SAC.layers[k] = sacMarkers(k); SAC.layers[k].addTo(map); } else if (SAC.layers[k]) map.removeLayer(SAC.layers[k]); }
-      var st = panel.scrollTop; renderPanel(); panel.scrollTop = st;
+      if (on) { if (!SAC.layers[k]) SAC.layers[k] = sacMarkers(k); if (!SAC.trail) SAC.layers[k].addTo(map); } else if (SAC.layers[k]) map.removeLayer(SAC.layers[k]);
+      sacSyncFocus(); var st = panel.scrollTop; renderPanel(); panel.scrollTop = st;
     }
 
     /* ---- pilgrim trails ---- */
@@ -803,10 +803,10 @@
           SAC.markersLayer && SAC.markersLayer.bringToFront && 0; sacCard();
         }).catch(function () { clearTimeout(to); fallback(); });
     }
+    function sacSyncFocus() { trailFocus = !!(SAC && (SAC.trail || SAC.on.tombs || SAC.on.martyrs)); applyFilters(); }
     function sacHidePins(on) {
-      trailFocus = on;
       ["tombs", "martyrs"].forEach(function (k) { var l = SAC.layers[k]; if (!l) return; if (on) map.removeLayer(l); else if (SAC.on[k]) l.addTo(map); });
-      applyFilters();
+      sacSyncFocus();
     }
     function sacEndTrail(silent) {
       SAC.tok++; if (SAC.tg) { map.removeLayer(SAC.tg); SAC.tg = null; }
