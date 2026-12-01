@@ -6355,7 +6355,12 @@ html[lang=ml] body #globe .tls-sub,html[lang=ml] body #globe .tls-sub *,html[lan
 html[lang=ml] body #numbers .pop3-odo,html[lang=ml] body #numbers .pop3-odo *,html[lang=ml] body #numbers .pop3-ledger .n,html[lang=ml] body #clergy .count-num,html[lang=ml] body #clergy .count-num *{font-family:Marcellus,Georgia,serif!important}
 html[lang=ml] body #numbers .pop3-lg b small{font-family:Inter,system-ui,sans-serif!important}
 </style>
-</head>
+<style id="hover-room">
+/* hover cards (institutions, clergy): the lifted card reaches past the text on both sides so nothing touches its edges; text stays where it was */
+html body .pop3-ledger a{padding-left:14px!important;padding-right:14px!important;margin-left:-14px!important;margin-right:-14px!important;border-radius:10px;border-bottom:0!important;background:linear-gradient(var(--p3l),var(--p3l)) 14px 100%/calc(100% - 28px) 1px no-repeat}
+html body .pop3-ledger a::after{left:14px;max-width:calc(100% - 28px)}
+html body .clg-list a{padding-left:14px!important;padding-right:14px!important;margin-left:-14px!important;margin-right:-14px!important;border-radius:10px}
+</style></head>
 <body class="bg-ivory dark:bg-midnight text-body dark:text-ivory/85 font-sans transition-colors duration-300">
   <a href="#hero" class="skip-link" data-en="Skip to content" data-ml="ഉള്ളടക്കത്തിലേക്ക് പോകുക">Skip to content</a>
   <div id="loadVeil" class="load-veil" aria-hidden="true">
