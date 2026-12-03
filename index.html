@@ -9394,8 +9394,8 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
   /* eras */
   var eras = [];
   function activeEra(i) { var r = eras[0]; eras.forEach(function (x) { if (x.idx <= i) r = x; }); return r; }
-  var ERA_ML = { '1st c.': 'ഒന്നാം നൂ.', '400s': '400-കൾ', '800s': '800-കൾ', '1200s': '1200-കൾ', '1550s': '1550-കൾ', '1850s': '1850-കൾ', '1950s': '1950-കൾ', 'Present': 'ഇപ്പോൾ' };
-  [[52, '1st c.'], [400, '400s'], [800, '800s'], [1200, '1200s'], [1550, '1550s'], [1850, '1850s'], [1950, '1950s'], [2024, 'Present']].forEach(function (E) {
+  var ERA_ML = { '1st c.': 'ഒന്നാം നൂ.', '400s': '400-കൾ', '800s': '800-കൾ', '1200s': '1200-കൾ', '1550s': '1550-കൾ', '1850s': '1850-കൾ', '1950s': '1950-കൾ', 'Now': 'ഇപ്പോൾ' };
+  [[52, '1st c.'], [400, '400s'], [800, '800s'], [1200, '1200s'], [1550, '1550s'], [1850, '1850s'], [1950, '1950s'], [2024, 'Now']].forEach(function (E) {
     var idx = ev.findIndex(function (x) { return x.y >= E[0]; }); if (idx < 0) idx = N - 1;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tl-era-btn'; b.textContent = E[1]; b.setAttribute('aria-label', 'Jump to ' + E[1]);
     b.addEventListener('click', function () { go(idx, true); }); erasEl.appendChild(b); eras.push({ btn: b, idx: idx, en: E[1], ml: ERA_ML[E[1]] });
@@ -9902,7 +9902,8 @@ html:not(.dark) #globe .tls-pin{box-shadow:0 0 0 2px #fff,0 2px 8px rgba(16,20,1
   html body #mainContent #numbers .pop3-band{padding-bottom:24px!important}
   /* Institutions -> line */
   html body #numbers .pop3-ledwrap{padding-top:24px!important;padding-bottom:24px!important;border-bottom:1px solid var(--ln)}
-  html body #numbers .pop3-ledger li:last-child a{border-bottom-color:transparent!important}
+  /* last Institutions row: its own hairline is dropped so only the section line sits below the list */
+  html body #numbers .pop3-ledger li:last-child a{background:none!important}
   /* Nineteen Centuries -> line */
   html body #globe.tls--v1{padding-top:24px!important;padding-bottom:24px!important;border-bottom:1px solid var(--ln)}
   /* Those Who Serve the Church: starts 24px under that line; no line after it */
@@ -9921,6 +9922,8 @@ html body #mainContent .url-wrap,html body #mainContent #clergy ~ .url-wrap{padd
 html.dark{--card-lift:0 14px 40px rgba(0,0,0,.35)}
 html body #map>div.rounded-2xl,html body .clg-feat,html body .url-wrap .premium-card,html body #globe.tls--v1 .tls-stage{box-shadow:var(--card-lift)!important}
 @media (min-width:641px){html body #numbers .pop3-band,html body #numbers .pop3-ledcard{box-shadow:var(--card-lift)}}
+/* Phones and tablets: the last era label ("Now") is cut off at the edge, so it is dropped there */
+@media (max-width:1060px){#globe .tls-eras .tl-era-btn:last-child{display:none!important}}
 /* Timeline map: no shading behind the text (left half on desktop, bottom on phones), light or dark */
 #globe.tls--v1 .tls-copy::before,html:not(.dark) #globe.tls--v1 .tls-copy::before{content:none!important;display:none!important;background:none!important}
 /* Catholicos card: photo sits on the hairline above the name and ends exactly there */
