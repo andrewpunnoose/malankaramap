@@ -9798,7 +9798,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
    whatever padding the page itself carries. Measured from the last line of text
    (or last card / image) to the top of the footer. */
 (function () {
-  var GAP_DESKTOP = 96, GAP_MOBILE = 72, raf = 0;
+  var GAP_DESKTOP = 80, GAP_MOBILE = 48, raf = 0;
   function visible(el) {
     for (var e = el; e && e !== document.body; e = e.parentElement) {
       var cs = getComputedStyle(e);
@@ -9896,6 +9896,17 @@ html:not(.dark) #globe .tls-pin{box-shadow:0 0 0 2px #fff,0 2px 8px rgba(16,20,1
 }
 @media (max-width:640px){
   #numbers .pop3-ledcard{border:0!important;background:transparent!important;padding:0}
+  /* One vertical rhythm on phones: 24px of content, a full-width line, 24px of content; 48px where sections have no line between them */
+  html:root{--sy:48px;--ln:rgba(16,20,13,.13)}
+  html.dark:root{--ln:rgba(255,255,255,.14)}
+  html body #mainContent #numbers .pop3-band{padding-bottom:24px!important}
+  /* Institutions -> line */
+  html body #numbers .pop3-ledwrap{padding-top:24px!important;padding-bottom:24px!important;border-bottom:1px solid var(--ln)}
+  html body #numbers .pop3-ledger li:last-child a{border-bottom-color:transparent!important}
+  /* Nineteen Centuries -> line */
+  html body #globe.tls--v1{padding-top:24px!important;padding-bottom:24px!important;border-bottom:1px solid var(--ln)}
+  /* Those Who Serve the Church: starts 24px under that line; no line after it */
+  html body #clergy{padding-top:24px!important}
 }
 /* Phones: the divider under the population block runs edge to edge like the calendar card, and the space above the eyebrow matches the calendar's (1.5rem) */
 @media (max-width:640px){
@@ -9903,6 +9914,8 @@ html:not(.dark) #globe .tls-pin{box-shadow:0 0 0 2px #fff,0 2px 8px rgba(16,20,1
   #numbers .pop3-bw{padding-left:0!important;padding-right:0!important}
   #numbers .pop3-band{padding-left:var(--gx)!important;padding-right:var(--gx)!important}
 }
+/* Card with "This project was created..." -> footer: no extra bottom padding, so the gap is just the standard section gap set by the footer script */
+html body #mainContent .url-wrap,html body #mainContent #clergy ~ .url-wrap{padding-bottom:0!important}
 /* Timeline map: no shading behind the text (left half on desktop, bottom on phones), light or dark */
 #globe.tls--v1 .tls-copy::before,html:not(.dark) #globe.tls--v1 .tls-copy::before{content:none!important;display:none!important;background:none!important}
 /* Catholicos card: photo sits on the hairline above the name and ends exactly there */
