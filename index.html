@@ -9931,5 +9931,19 @@ html body #map>div.rounded-2xl,html body .clg-feat,html body .url-wrap .premium-
 .clg-feat img{position:static!important;transform:none!important;left:auto!important;top:auto!important;flex:1 1 0;min-height:0;width:100%!important;height:auto!important;max-width:none!important;object-fit:contain;object-position:50% 100%}
 .clg .clg-feat .clg-fc.clg-fc--name{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;flex:0 0 auto;margin:0 clamp(20px,2.6vw,32px) clamp(18px,2.4vw,28px)}
 </style>
+<style id="mm-home-bands">
+/* Phones only: homepage sections alternate between the page colour and a faint warm band, so it is easy to see where one section ends and the next begins. The lines between sections are dropped, the bands do that job. */
+@media (max-width:640px){
+  html body{--mm-band:#EFECE0}
+  html.dark body{--mm-band:#161E2D}
+  html body #mainContent #map,html body #mainContent #numbers,html body #mainContent #clergy{background-color:var(--mm-band)}
+  html body #mainContent #map,html body #mainContent #today,html body #mainContent #today ~ #numbers,html body #mainContent #numbers,html body #numbers.pop3,html body #mainContent #globe.tls--v1,html body #mainContent #clergy{padding-top:40px!important;padding-bottom:40px!important}
+  html body #mainContent .url-wrap,html body #mainContent #clergy ~ .url-wrap{padding-top:40px!important}
+  html body #mainContent #numbers .pop3-ledwrap{padding-bottom:0!important;border-bottom:0!important}
+  html body #mainContent #globe.tls--v1{border-bottom:0!important}
+  html body #mainContent #today .tdc-card,html body #mainContent #today .tdc-side{background:transparent}
+}
+</style>
+
 </body>
 </html>
