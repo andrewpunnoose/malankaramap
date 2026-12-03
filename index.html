@@ -9916,6 +9916,11 @@ html:not(.dark) #globe .tls-pin{box-shadow:0 0 0 2px #fff,0 2px 8px rgba(16,20,1
 }
 /* Card with "This project was created..." -> footer: no extra bottom padding, so the gap is just the standard section gap set by the footer script */
 html body #mainContent .url-wrap,html body #mainContent #clergy ~ .url-wrap{padding-bottom:0!important}
+/* Same soft lift as the calendar card on every other card */
+:root{--card-lift:0 8px 30px rgba(17,24,39,.08)}
+html.dark{--card-lift:0 14px 40px rgba(0,0,0,.35)}
+html body #map>div.rounded-2xl,html body .clg-feat,html body .url-wrap .premium-card,html body #globe.tls--v1 .tls-stage{box-shadow:var(--card-lift)!important}
+@media (min-width:641px){html body #numbers .pop3-band,html body #numbers .pop3-ledcard{box-shadow:var(--card-lift)}}
 /* Timeline map: no shading behind the text (left half on desktop, bottom on phones), light or dark */
 #globe.tls--v1 .tls-copy::before,html:not(.dark) #globe.tls--v1 .tls-copy::before{content:none!important;display:none!important;background:none!important}
 /* Catholicos card: photo sits on the hairline above the name and ends exactly there */
