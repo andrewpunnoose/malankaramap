@@ -532,7 +532,7 @@
    whatever padding the page itself carries. Measured from the last line of text
    (or last card / image) to the top of the footer. */
 (function () {
-  var GAP_DESKTOP = 96, GAP_MOBILE = 72, raf = 0;
+  var GAP_DESKTOP = 80, GAP_MOBILE = 48, raf = 0;
   function visible(el) {
     for (var e = el; e && e !== document.body; e = e.parentElement) {
       var cs = getComputedStyle(e);
