@@ -526,3 +526,64 @@
   new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["lang"] });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", later); else later();
 })();
+
+/* ---- Standard gap between the end of a page's content and the footer ----
+   Every page ends with the same amount of background space before the footer,
+   whatever padding the page itself carries. Measured from the last line of text
+   (or last card / image) to the top of the footer. */
+(function () {
+  var GAP_DESKTOP = 96, GAP_MOBILE = 72, raf = 0;
+  function visible(el) {
+    for (var e = el; e && e !== document.body; e = e.parentElement) {
+      var cs = getComputedStyle(e);
+      if (cs.display === "none" || cs.visibility === "hidden" || cs.position === "fixed" || cs.position === "sticky") return false;
+      if (e.hasAttribute && (e.hasAttribute("hidden") || e.getAttribute("aria-hidden") === "true")) return false;
+    }
+    return true;
+  }
+  function lastBottom(foot) {
+    var top = foot.getBoundingClientRect().top + window.scrollY, best = 0;
+    var tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, rg = document.createRange();
+    while ((n = tw.nextNode())) {
+      if (!/\S/.test(n.nodeValue)) continue;
+      var p = n.parentElement;
+      if (!p || foot.contains(p) || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE)$/.test(p.tagName)) continue;
+      if (p.closest("header,#site-header,[data-site-gap-ignore]")) continue;
+      rg.selectNode(n); var r = rg.getBoundingClientRect();
+      if (r.height < 4) continue;
+      var b = r.bottom + window.scrollY;
+      if (b > top + 400 || b <= best) continue;
+      if (!visible(p)) continue;
+      best = Math.min(b, top);
+    }
+    var els = document.body.querySelectorAll("img,canvas,iframe,video,table,.premium-card,[class*='card'],[class*='box'],[class*='panel']");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i]; if (foot.contains(el) || el.closest("header,#site-header,[data-site-gap-ignore]")) continue;
+      var rr = el.getBoundingClientRect(); if (rr.height < 40 || rr.width < 120) continue;
+      var bb = rr.bottom + window.scrollY; if (bb > top + 1 || bb <= best) continue;
+      var cs = getComputedStyle(el);
+      var framed = /^(IMG|CANVAS|IFRAME|VIDEO|TABLE)$/.test(el.tagName) || parseFloat(cs.borderBottomWidth) > 0 || cs.boxShadow !== "none";
+      if (framed && visible(el)) best = bb;
+    }
+    return best;
+  }
+  function apply() {
+    raf = 0;
+    var foot = document.querySelector("body footer");
+    if (!foot) return;
+    var want = window.innerWidth < 640 ? GAP_MOBILE : GAP_DESKTOP;
+    foot.style.marginTop = "0px";
+    var lb = lastBottom(foot);
+    if (!lb) return;
+    var gap = foot.getBoundingClientRect().top + window.scrollY - lb;
+    var m = Math.max(-160, Math.min(160, Math.round(want - gap)));
+    foot.style.marginTop = m + "px";
+    window.__siteGap = want;
+  }
+  function later() { if (!raf) raf = (window.requestAnimationFrame || setTimeout)(apply); }
+  window.addEventListener("load", function () { later(); setTimeout(later, 600); setTimeout(later, 1800); });
+  window.addEventListener("resize", later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+  if (window.ResizeObserver) new ResizeObserver(later).observe(document.body);
+  new MutationObserver(function () { later(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "lang"] });
+})();
