@@ -9932,20 +9932,26 @@ html body #map>div.rounded-2xl,html body .clg-feat,html body .url-wrap .premium-
 .clg .clg-feat .clg-fc.clg-fc--name{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;flex:0 0 auto;margin:0 clamp(20px,2.6vw,32px) clamp(18px,2.4vw,28px)}
 </style>
 <style id="mm-home-bands">
-/* Phones only: homepage sections alternate between the page colour and a faint warm band, so it is easy to see where one section ends and the next begins. The lines between sections are dropped, the bands do that job. */
+/* Phones only: the homepage alternates between the page colour and a faint warm band, switching at every block that used to be separated by a full-width line (map, Observed today, Coming up, population, Institutions, Nineteen Centuries, Those Who Serve, credits). The lines are dropped, the bands do that job. */
 @media (max-width:640px){
   html body{--mm-band:#EFECE0}
   html.dark body{--mm-band:#161E2D}
-  html body #mainContent #map,html body #mainContent #numbers,html body #mainContent #clergy{background-color:var(--mm-band)}
-  html body #mainContent #map,html body #mainContent #today ~ #numbers,html body #mainContent #numbers,html body #numbers.pop3,html body #mainContent #globe.tls--v1,html body #mainContent #clergy{padding-top:40px!important;padding-bottom:40px!important}
-  html body #mainContent .url-wrap,html body #mainContent #clergy ~ .url-wrap{padding-top:40px!important}
-  html body #mainContent #numbers .pop3-ledwrap{padding-bottom:0!important;border-bottom:0!important}
-  html body #mainContent #globe.tls--v1{border-bottom:0!important}
+  /* map: band */
+  html body #mainContent #map{background-color:var(--mm-band);padding-top:40px!important;padding-bottom:40px!important}
+  /* Observed today: plain; Coming up: band; no lines */
   html body #mainContent #today{padding-top:0!important;padding-bottom:0!important}
+  html body #mainContent #today .tdc-card{background:transparent;border-top:0;border-bottom:0}
+  html body #mainContent #today .tdc-side{background:var(--mm-band);border-top:0;padding-left:1.7rem;padding-right:1.7rem}
   html body #mainContent #today .tdc-sh{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.35rem;line-height:1.25;letter-spacing:normal;text-transform:none;color:var(--t-ink);margin:0 0 .85rem}
   html[lang="ml"] body #mainContent #today .tdc-sh{font-family:MMNum,Marcellus,Arima,serif}
-  html body #mainContent #today .tdc-side{padding-left:1.7rem;padding-right:1.7rem}
-  html body #mainContent #today .tdc-card,html body #mainContent #today .tdc-side{background:transparent}
+  /* population: plain; Institutions: band */
+  html body #mainContent #today ~ #numbers,html body #mainContent #numbers,html body #numbers.pop3{background-color:transparent;padding-top:40px!important;padding-bottom:0!important}
+  html body #mainContent #numbers .pop3-band{padding-bottom:40px!important}
+  html body #mainContent #numbers .pop3-ledwrap{background-color:var(--mm-band);padding-top:40px!important;padding-bottom:40px!important;border-bottom:0!important}
+  /* Nineteen Centuries: plain; Those Who Serve: band; credits: plain */
+  html body #mainContent #globe.tls--v1{padding-top:40px!important;padding-bottom:40px!important;border-bottom:0!important}
+  html body #mainContent #clergy{background-color:var(--mm-band);padding-top:40px!important;padding-bottom:40px!important}
+  html body #mainContent .url-wrap,html body #mainContent #clergy ~ .url-wrap{padding-top:40px!important}
 }
 </style>
 
