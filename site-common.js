@@ -587,3 +587,31 @@
   if (window.ResizeObserver) new ResizeObserver(later).observe(document.body);
   new MutationObserver(function () { later(); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "lang"] });
 })();
+
+/* Green accent on the last words of every page title */
+(function(){
+  if(/^\/(index(\.html)?)?$/.test(location.pathname)) return;
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function paint(h){
+    if(h.querySelector('em')||h.children.length) return;
+    var t=h.textContent.replace(/\s+$/,'').replace(/^\s+/,''); if(!t) return;
+    var pre='',acc='',post='',m;
+    if((m=t.match(/^(Diocese of (?:the )?)(.+)$/))){pre=m[1];acc=m[2];}
+    else if((m=t.match(/^(.+?)(\s+ഭദ്രാസനം)$/))){acc=m[1];post=m[2];}
+    else{
+      var i=t.lastIndexOf(' ');
+      if(i<0){acc=t;} else{pre=t.slice(0,i+1);acc=t.slice(i+1);}
+    }
+    h.innerHTML=esc(pre)+'<em>'+esc(acc)+'</em>'+esc(post);
+  }
+  function setup(){
+    document.querySelectorAll('h1.ph-h1').forEach(function(h){
+      if(h.__mmGreen) return; h.__mmGreen=1;
+      paint(h);
+      if(window.MutationObserver) new MutationObserver(function(){paint(h);}).observe(h,{childList:true,characterData:true,subtree:true});
+    });
+  }
+  setup();
+  document.addEventListener('DOMContentLoaded',setup);
+  window.addEventListener('load',setup);
+})();
