@@ -597,7 +597,6 @@
     var t=h.textContent.replace(/\s+$/,'').replace(/^\s+/,''); if(!t) return;
     var pre='',acc='',post='',m;
     if((m=t.match(/^(Diocese of (?:the )?)(.+)$/))){pre=m[1];acc=m[2];}
-    else if((m=t.match(/^(.+?)(\s+ഭദ്രാസനം)$/))){acc=m[1];post=m[2];}
     else{
       var i=t.lastIndexOf(' ');
       if(i<0){acc=t;} else{pre=t.slice(0,i+1);acc=t.slice(i+1);}
