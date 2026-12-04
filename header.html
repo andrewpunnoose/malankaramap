@@ -1,3 +1,45 @@
+<style id="mm-page-hero">
+/* ===== Standard page-top block: label, title, intro line and spacing. Same on every page except the index. ===== */
+:root{--ph-top:3.5rem;--ph-bottom:2.5rem;--ph-h1:2.25rem;--ph-eye:11px;--ph-eye-ml:14px;--ph-lede:15px;--ph-lede-ml:16px;--ph-nav-ml:14px}
+@media (min-width:640px){:root{--ph-top:5rem;--ph-bottom:3rem;--ph-h1:3.5rem;--ph-eye:12px;--ph-eye-ml:16px;--ph-lede:15px;--ph-lede-ml:17px}}
+/* spacing from the header down to the first line of the page */
+html body .ph-hero{padding-top:var(--ph-top)!important;padding-bottom:var(--ph-bottom)!important;margin-top:0!important}
+html body .ph-hero>:first-child,html body .ph-hero>.max-w-2xl>:first-child,html body .ph-hero>.mm-head>:first-child{margin-top:0!important}
+html body .mm-head.ph-hero{padding-left:0!important;padding-right:0!important}
+html body .article-container{padding-top:var(--ph-top)!important}
+/* wrappers that used to add their own space above the hero (population, sources) */
+html body section.pop-section:has(>.ph-hero),html body .src-wrap:has(>.ph-hero){padding-top:0!important}
+/* small label above the title */
+html body .ph-eyebrow{font-family:Inter,system-ui,sans-serif;font-size:var(--ph-eye)!important;font-weight:600!important;letter-spacing:.22em!important;text-transform:uppercase!important;line-height:1.5!important;color:#8B7355!important;margin:0 0 1rem!important;font-style:normal!important}
+html.dark body .ph-eyebrow{color:#D4B06A!important}
+html body .ph-eyebrow>span:not([style]),html body .ph-eyebrow>span[data-en],html body .ph-eyebrow>span[data-ml]{font:inherit;letter-spacing:inherit}
+/* keep clergy back link / sub-navigation / label from touching each other */
+html body .ph-nav{margin-top:.75rem!important}
+html body .ph-nav~.ph-eyebrow{margin-top:1.5rem!important}
+@media (min-width:720px){html[lang=ml] body .ph-nav{width:46rem;max-width:calc(100vw - 2.5rem);position:relative;left:50%;transform:translateX(-50%)}}
+/* study articles keep their left-aligned layout; only Malayalam size/weight and the top spacing are standardized */
+html[lang=ml] body .article-tag{font-size:var(--ph-eye-ml)!important;font-weight:400!important;letter-spacing:normal!important;text-transform:none!important;line-height:1.6!important}
+html[lang=ml] body .article-title{font-weight:400!important;line-height:1.3!important}
+html[lang=ml] body .article-title *{font-weight:400!important}
+html[lang=ml] body .article-subtitle{font-size:var(--ph-lede-ml)!important;font-weight:400!important;line-height:1.8!important}
+html[lang=ml] body .ph-back+.ph-h1{margin-top:.5rem!important}
+/* title */
+html body .ph-h1{font-family:Marcellus,Georgia,serif;font-weight:400!important;font-size:var(--ph-h1)!important;line-height:1.1!important;letter-spacing:-.005em!important;margin:0 0 1.25rem!important}
+html body .ph-h1 em{font-style:normal!important}
+/* intro line under the title */
+html body .ph-lede{font-size:var(--ph-lede)!important;line-height:1.7!important;font-weight:400;max-width:34rem!important;margin:0 auto!important;font-style:normal!important}
+/* ---------- Malayalam: bigger, regular weight (never bold) ---------- */
+html[lang=ml] body .ph-eyebrow,html[lang=ml] body .ph-eyebrow *{font-size:var(--ph-eye-ml)!important;font-weight:400!important;letter-spacing:normal!important;text-transform:none!important;line-height:1.6!important}
+html[lang=ml] body .ph-eyebrow{margin-bottom:.9rem!important}
+html[lang=ml] body .ph-h1,html[lang=ml] body .ph-h1 *{font-weight:400!important}
+html[lang=ml] body .ph-h1{line-height:1.3!important}
+html[lang=ml] body .ph-h1 em{display:inline!important;font-size:inherit!important;line-height:inherit!important;margin:0!important}
+html[lang=ml] body h1.ph-h1.mm-clergy-h1{font-size:clamp(22px,5.8vw,3.5rem)!important;white-space:nowrap}
+html[lang=ml] body .ph-lede,html[lang=ml] body .ph-lede *{font-size:var(--ph-lede-ml)!important;font-weight:400!important;line-height:1.9!important}
+html[lang=ml] body .ph-back,html[lang=ml] body .ph-back *{font-size:var(--ph-nav-ml)!important;font-weight:400!important;letter-spacing:normal!important;text-transform:none!important;line-height:1.6!important}
+html[lang=ml] body .ph-nav,html[lang=ml] body .ph-nav *{font-size:13px!important;font-weight:400!important;letter-spacing:normal!important;text-transform:none!important;line-height:1.7!important}
+</style>
+
 <style id="mm-site-bg">
 /* One calm page background on every page (light #F7F5EE, dark #111827), no texture, no constellation */
 html body.bg-ivory,html body{background-color:#F7F5EE!important}
