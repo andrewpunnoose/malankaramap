@@ -314,7 +314,7 @@
       lblGroup.clearLayers();
       if (!ISML()) { if (map.hasLayer(lblGroup)) map.removeLayer(lblGroup); return; }
       if (!lblData) {
-        if (!lblLoading) { lblLoading = true; fetch("map-labels.json?v=3").then(function (r) { return r.json(); }).then(function (d) { lblData = d; drawLabels(); }).catch(function () { lblData = []; }); }
+        if (!lblLoading) { lblLoading = true; fetch("map-labels.json?v=4").then(function (r) { return r.json(); }).then(function (d) { lblData = d; drawLabels(); }).catch(function () { lblData = []; }); }
         return;
       }
       if (!map.hasLayer(lblGroup)) lblGroup.addTo(map);
