@@ -131,6 +131,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://malankaramap.com/monasteries-general</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://malankaramap.com/nilackal</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
