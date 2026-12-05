@@ -1,5 +1,5 @@
 {
- "v": 2,
+ "v": 3,
  "regions": {"kerala":{"en":"","ml":""},"india":{"en":"Malankara","ml":"മലങ്കര"},"abroad":{"en":"Indian","ml":"ഭാരതീയ"}},
  "places": [
   {"en":"Aalthara","ml":"ആൽത്തറ"},
@@ -2161,7 +2161,9 @@
   {"en":"Mission Chapel","ml":"മിഷൻ കുരിശുപള്ളി","t":"L","o":true},
   {"en":"Mission Church","ml":"മിഷൻ പള്ളി","t":"F","o":true},
   {"en":"Monastery","ml":"ദയറ","t":"M","o":false},
+  {"en":"Monastery (Ashram)","ml":"ആശ്രമം","w":"Monastery","t":"M","o":false},
   {"en":"Old Church","ml":"പഴയ പള്ളി","t":"F","o":true},
+  {"en":"Palatial Chapel","ml":"അരമന കുരിശുപള്ളി","t":"L","o":false},
   {"en":"Pilgrim Church","ml":"തീർത്ഥാടന പള്ളി","t":"F","o":true},
   {"en":"Prayer Group","ml":"പ്രാർത്ഥന യോഗം","t":"G","o":true},
   {"en":"Prayer Hall","ml":"പ്രാർത്ഥനാ ഹാൾ","t":"Q","o":true},
