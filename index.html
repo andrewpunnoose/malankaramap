@@ -6416,6 +6416,42 @@ html.dark #hero .hero-scrim{
   }
 }
 </style>
+<style id="hero-mobile-v3">
+/* Phones only: editorial hero. Text anchored bottom-left on a deep navy fade,
+   photo calmed (less saturated, navy-tinted), soft-gold accent instead of green,
+   shorter intro line. Desktop/tablet untouched. */
+html body #hero .hero-short{display:none!important}
+@media(max-width:639px){
+  html body #hero.hero-section,html.dark body #hero.hero-section{
+    min-height:440px!important;padding:0 24px 34px!important;
+    justify-content:flex-end!important;align-items:stretch!important;text-align:left!important}
+  html body #hero .hero-photo--day,html.dark body #hero .hero-photo--night{
+    background-position:center 40%!important;
+    filter:saturate(.78) brightness(.96) contrast(1.03)!important}
+  html body #hero .hero-scrim,html.dark body #hero .hero-scrim{
+    background:
+      linear-gradient(rgba(14,24,44,.18),rgba(14,24,44,.18)),
+      linear-gradient(180deg,rgba(10,16,30,.30) 0%,rgba(10,16,30,.08) 26%,rgba(10,16,30,.50) 56%,rgba(10,16,30,.94) 100%)!important}
+  html body #hero.hero-section .glass-hero-panel,html.dark body #hero.hero-section .glass-hero-panel{
+    width:100%!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left!important}
+  html body #hero .glass-hero-panel__blur,html body #hero .glass-hero-panel__tint{display:none!important}
+  html body #hero.hero-section .glass-hero-panel::before{
+    content:""!important;display:block!important;position:static!important;
+    width:38px;height:2px;margin:0 0 18px;background:#C9A862!important;opacity:1!important;
+    border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html body #hero.hero-section .glass-hero-panel h1,html.dark body #hero.hero-section .glass-hero-panel h1{
+    text-align:left!important;margin:0 0 14px!important;color:#fff!important;
+    font-size:clamp(40px,11.5vw,50px)!important;line-height:1.04!important;letter-spacing:-.02em!important;
+    text-shadow:0 2px 18px rgba(6,10,20,.45)!important}
+  html body #hero.hero-section .glass-hero-panel h1 em,html.dark body #hero.hero-section .glass-hero-panel h1 em{
+    color:#EBD7A4!important;text-shadow:0 2px 18px rgba(6,10,20,.45)!important}
+  html body #hero.hero-section .glass-hero-panel p:not(.hero-short){display:none!important}
+  html body #hero.hero-section .glass-hero-panel p.hero-short,html.dark body #hero.hero-section .glass-hero-panel p.hero-short{
+    display:block!important;text-align:left!important;margin:0!important;max-width:none!important;text-wrap:balance;
+    font-size:15.5px!important;line-height:1.6!important;color:rgba(255,255,255,.88)!important;
+    text-shadow:0 1px 12px rgba(6,10,20,.5)!important}
+}
+</style>
 </head>
 <body class="bg-ivory dark:bg-midnight text-body dark:text-ivory/85 font-sans transition-colors duration-300">
   <a href="#hero" class="skip-link" data-en="Skip to content" data-ml="ഉള്ളടക്കത്തിലേക്ക് പോകുക">Skip to content</a>
@@ -7205,6 +7241,7 @@ html[lang=ml] #mainContent section [class*="tracking-["] { letter-spacing: norma
         <h1 class="hero-in d2 font-serif font-normal text-[36px] leading-[1.08] sm:text-5xl md:text-6xl lg:text-[64px] tracking-tight text-ink dark:text-ivory mb-5 sm:mb-7" data-en-html="The Church,&lt;br&gt;&lt;em class=&quot;not-italic text-sage-dark dark:text-sage&quot;&gt;mapped&lt;/em&gt;." data-ml-html="സഭ,&lt;br&gt;&lt;em class=&quot;not-italic text-sage-dark dark:text-sage&quot;&gt;ഭൂപടത്തിൽ&lt;/em&gt;">The Church,<br>
         <em class="not-italic text-sage-dark dark:text-sage">mapped</em>.</h1>
         <p class="hero-in d3 font-serif text-[15px] sm:text-base md:text-[17px] text-body/90 dark:text-ivory/65 max-w-lg mx-auto leading-relaxed" data-en="A comprehensive reference and database on the Malankara Orthodox Syrian Church: its dioceses, institutions, clergy and history." data-ml="മലങ്കര ഓർത്തഡോക്സ് സുറിയാനി സഭയെക്കുറിച്ചുള്ള സമഗ്രമായ ആധാരഗ്രന്ഥവും വിവരശേഖരവും: ഭദ്രാസനങ്ങൾ, സ്ഥാപനങ്ങൾ, വൈദികർ, ചരിത്രം.">A comprehensive reference and database on the Malankara Orthodox Syrian Church: its dioceses, institutions, clergy and history.</p>
+        <p class="hero-in d3 hero-short font-serif" data-en="Every diocese, parish and clergy member of the Malankara Orthodox Syrian Church, with its history." data-ml="മലങ്കര ഓർത്തഡോക്സ് സുറിയാനി സഭയിലെ ഭദ്രാസനങ്ങൾ, ഇടവകകൾ, വൈദികർ, ചരിത്രം എന്നിവയുടെ സമഗ്ര വിവരശേഖരം.">Every diocese, parish and clergy member of the Malankara Orthodox Syrian Church, with its history.</p>
         <div class="hero-in d4 hero-thread"></div>
       </div>
     </section>
