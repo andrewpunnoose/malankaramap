@@ -6457,6 +6457,7 @@ html body #hero .hero-short{display:none!important}
     text-shadow:0 1px 12px rgba(6,10,20,.5)!important}
 }
 </style>
+<script src="site-numbers.js"></script>
 </head>
 <body class="bg-ivory dark:bg-midnight text-body dark:text-ivory/85 font-sans transition-colors duration-300">
   <a href="#hero" class="skip-link" data-en="Skip to content" data-ml="ഉള്ളടക്കത്തിലേക്ക് പോകുക">Skip to content</a>
@@ -7638,12 +7639,12 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
       var c=0;for(var i=0;i<str.length;i++){var ch=str.charAt(i);if(/\d/.test(ch)){var s=cols[c++],d=+ch;s.style.transform='translateY(-'+d+'em)';s.parentNode.style.width=s.children[d].getBoundingClientRect().width+'px';}}
     }
     function render(){
-      var m=model(),str=m.t.toLocaleString('en-US'),pk=Math.round(m.k/m.t*100);
-      elK.textContent=m.k.toLocaleString('en-US');elD.textContent=m.d.toLocaleString('en-US');sr.textContent=str;
+      var m=model(),str=NF(m.t),pk=Math.round(m.k/m.t*100);
+      elK.textContent=NF(m.k);elD.textContent=NF(m.d);sr.textContent=str;
       pK.textContent=pk+'%';pD.textContent=(100-pk)+'%';seg.style.flexBasis=(m.k/m.t*100).toFixed(2)+'%';
       last=str;if(started)roll(str);
     }
-    var m0=model();build(m0.t.toLocaleString('en-US'));render();
+    var m0=model();build(NF(m0.t));render();
     function start(){if(started)return;started=true;band.classList.add('on');roll(last);}
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();start();}},{threshold:.3});io.observe(band);}else start();
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(started)roll(last);});
@@ -7796,7 +7797,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
             var i = Math.min(1, (o - r) / a),
               s = 1 - Math.pow(1 - i, 3),
               c = Math.round(n * s);
-            t.textContent = c.toLocaleString("en-US"), i < 1 ? requestAnimationFrame(e) : t.textContent = n.toLocaleString("en-US")
+            t.textContent = NF(c), i < 1 ? requestAnimationFrame(e) : t.textContent = NF(n)
           }), i.unobserve(e.target))
         })
       }, {
@@ -9666,9 +9667,9 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
   }
   function tween(to) {
     if (!nEl) return; cancelAnimationFrame(raf);
-    if (reduce) { shown = to; nEl.textContent = to.toLocaleString('en-US'); return; }
+    if (reduce) { shown = to; nEl.textContent = NF(to); return; }
     var from = shown, t0 = performance.now();
-    (function f(t) { var k = Math.min(1, (t - t0) / 650); k = 1 - Math.pow(1 - k, 3); shown = Math.round(from + (to - from) * k); nEl.textContent = shown.toLocaleString('en-US'); if (k < 1) raf = requestAnimationFrame(f); })(t0);
+    (function f(t) { var k = Math.min(1, (t - t0) / 650); k = 1 - Math.pow(1 - k, 3); shown = Math.round(from + (to - from) * k); nEl.textContent = NF(shown); if (k < 1) raf = requestAnimationFrame(f); })(t0);
   }
 
   /* ----- pin: quiet ring + hairline leading to a small place label; amber only for a newly founded parish ----- */
@@ -10049,7 +10050,7 @@ html body #map>div.rounded-2xl,html body .clg-feat,html body .url-wrap .premium-
     var el=document.getElementById("locCount");
     if(!el||!Array.isArray(list)||!list.length)return;
     el.setAttribute("data-count",list.length);
-    if(el.textContent!=="0")el.textContent=list.length.toLocaleString("en-US");
+    if(el.textContent!=="0")el.textContent=NF(list.length);
   }).catch(function(){});
 })();
 </script>

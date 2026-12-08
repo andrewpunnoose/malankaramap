@@ -20,6 +20,12 @@
        (every parish/institution pin) and search-extras.json (places
        that have no pin of their own; they link to their diocese page).
    ==================================================================== */
+/* number grouping (Indian system for India/Gulf visitors, international elsewhere): see site-numbers.js */
+(function () {
+  if (window.NF) return;
+  if (document.readyState === "loading") { document.write('<script src="site-numbers.js"><\/script>'); }
+  else { var s = document.createElement("script"); s.src = "site-numbers.js"; document.head.appendChild(s); }
+})();
 (function () {
   "use strict";
 
