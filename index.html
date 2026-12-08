@@ -7672,7 +7672,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
           <div class="tls-mapwrap">
             <div id="tlMap" class="tls-map" role="img" aria-label="Globe that flies to each place in the timeline"></div>
             <div class="glass-pill glass-pill--br reveal" style="--reveal-delay:200ms">
-              <span class="count-num" data-count="3706">0</span> <span data-en="Locations mapped" data-ml="രേഖപ്പെടുത്തിയ സ്ഥലങ്ങൾ">Locations mapped</span>
+              <span class="count-num" id="locCount" data-count="3731">0</span> <span data-en="Locations mapped" data-ml="രേഖപ്പെടുത്തിയ സ്ഥലങ്ങൾ">Locations mapped</span>
             </div>
           </div>
         </div>
@@ -10042,5 +10042,16 @@ html body #map>div.rounded-2xl,html body .clg-feat,html body .url-wrap .premium-
 }
 </style>
 
+<script>
+/* "Locations mapped" always equals the number of places in malankara.json (the static number is only a fallback) */
+(function(){
+  fetch("malankara.json").then(function(r){return r.ok?r.json():null}).then(function(list){
+    var el=document.getElementById("locCount");
+    if(!el||!Array.isArray(list)||!list.length)return;
+    el.setAttribute("data-count",list.length);
+    if(el.textContent!=="0")el.textContent=list.length.toLocaleString("en-US");
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
