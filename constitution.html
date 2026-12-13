@@ -175,7 +175,7 @@ html[lang=ml] .am-eye{letter-spacing:0;text-transform:none;font-size:13px}
 .am-sub{font-family:Marcellus,Georgia,serif;font-style:normal;font-size:16px;line-height:1.7;color:rgba(51,58,45,.72);margin:0 0 34px;max-width:620px}
 .dark .am-sub{color:rgba(247,245,238,.6)}
 .am-list{list-style:none;margin:0;padding:0}
-.am-i{display:grid;grid-template-columns:78px 1fr;gap:0 22px;padding-bottom:30px;scroll-margin-top:100px}
+.am-i{display:grid;grid-template-columns:78px minmax(0,1fr);gap:0 22px;padding-bottom:30px;scroll-margin-top:100px}
 .am-i:last-child{padding-bottom:0}
 .am-d{text-align:right;padding-top:1px}
 .am-y{display:block;font-family:Marcellus,Georgia,serif;font-size:25px;line-height:1.1;color:#ba9450}
@@ -191,7 +191,8 @@ html[lang=ml] .am-tag{letter-spacing:0;text-transform:none;font-size:12.5px}
 .am-t{font-family:Inter,sans-serif;font-size:14.5px;line-height:1.85;color:rgba(51,58,45,.85);margin:0;max-width:640px}
 .dark .am-t{color:rgba(247,245,238,.68)}
 html[lang=ml] .am-t{font-size:16px;line-height:2}
-@media (max-width:520px){.am-i{grid-template-columns:52px 1fr;gap:0 16px}.am-y{font-size:19px}.am-m{font-size:10.5px}.am-b{padding-left:20px}}
+.am-m,.am-t,.am-tag,.am-sub,.const-body,.const-callout p,.const-notice-body,.const-closing,.const-h2{overflow-wrap:break-word;word-break:normal}
+@media (max-width:520px){html[lang=ml] .am-i{grid-template-columns:66px minmax(0,1fr)}.am-i{grid-template-columns:52px minmax(0,1fr);gap:0 16px}.am-y{font-size:19px}.am-m{font-size:10.5px}.am-b{padding-left:20px}}
 </style>
 <div class="const-progress" aria-hidden="true"><span></span></div>
 <div class="const-wrap">
@@ -304,11 +305,11 @@ html[lang=ml] .oc-foot{font-size:13.5px;line-height:1.9}
 /* --- Malayalam wrapping / fit fixes --- */
 .oc-grid>.oc-node{min-width:0;max-width:100%}
 .oc-n,.oc-s{min-width:0;max-width:100%;overflow-wrap:anywhere}
-.oc-pill{white-space:normal;overflow-wrap:anywhere}
+.oc-pill{white-space:normal;overflow-wrap:break-word;word-break:normal;width:max-content;border-radius:14px}
 .oc-panel,.oc-panel p,.oc-does li,.oc-rel li>span{min-width:0;overflow-wrap:anywhere}
 html[lang=ml] .oc-grid{column-gap:150px}
 html[lang=ml] .oc-pill{max-width:140px;line-height:1.4;padding:3px 9px}
-@media(max-width:1000px){html[lang=ml] .oc-grid{column-gap:112px}}
+@media(max-width:1000px){html[lang=ml] .oc-grid{column-gap:112px}html[lang=ml] .oc-pill{max-width:112px;font-size:9.5px;padding:3px 6px}}
 @media(max-width:720px){
  html[lang=ml] .oc-grid{column-gap:20px}
  html[lang=ml] .oc-n{font-size:10.5px;line-height:1.5}
