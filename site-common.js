@@ -543,3 +543,5 @@
   document.addEventListener('DOMContentLoaded',setup);
   window.addEventListener('load',setup);
 })();
+
+;(function(){var s=document.createElement('script');s.src='/app-button.js';document.head.appendChild(s)})();
