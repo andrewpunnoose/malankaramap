@@ -4430,7 +4430,6 @@
 
   /* ---------- glass icon / action buttons ---------- */
   #themeToggle,
-  #musicToggle,
   #searchToggle,
   #searchToggleMobile,
   #backToTop,
@@ -4452,7 +4451,6 @@
   }
 
   #themeToggle:hover,
-  #musicToggle:hover,
   #searchToggle:hover,
   #searchToggleMobile:hover,
   #backToTop:hover,
@@ -4465,7 +4463,6 @@
   }
 
   .dark #themeToggle:hover,
-  .dark #musicToggle:hover,
   .dark #searchToggle:hover,
   .dark #searchToggleMobile:hover,
   .dark #backToTop:hover,
@@ -4697,7 +4694,6 @@
   .globe-zoom-controls,
   .back-to-top,
   #themeToggle,
-  #musicToggle,
   #searchToggle,
   #searchToggleMobile,
   #tlPrev,
@@ -4750,7 +4746,6 @@
   .premium-card:hover,
   .glass-link-card:hover,
   #themeToggle:hover,
-  #musicToggle:hover,
   #searchToggle:hover,
   #searchToggleMobile:hover,
   #backToTop:hover,
@@ -6507,7 +6502,7 @@ html body #hero .hero-short{display:none!important}
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="manifest" href="site.webmanifest"><audio id="bgMusic" loop="" style="display:none"><source src="audio.mp3" type="audio/mpeg"></audio><!-- ==================== HEADER ==================== -->
+  <link rel="manifest" href="site.webmanifest"><!-- ==================== HEADER ==================== -->
   <style id="header-ml-fix">
 /* ===== Malayalam header fixes (same block lives in header.html and index.html) ===== */
 /* 1. Always have a Malayalam face for the header, so phones never fall back to a system font */
@@ -6534,7 +6529,7 @@ html[lang=ml] header .megapanel a.truncate > span.truncate { min-width: 0; flex:
 /* 5. Malayalam words are wider, so tablets and small laptops use the slide-out menu (same as phones) */
 @media (min-width:768px) and (max-width:1023.98px) {
   html[lang=ml] header nav,
-  html[lang=ml] header #searchToggle, html[lang=ml] header #musicToggle,
+  html[lang=ml] header #searchToggle,
   html[lang=ml] header #langToggle, html[lang=ml] header #themeToggle { display: none }
   html[lang=ml] header #mobileMenuBtn { display: flex }
   html[lang=ml] header #mobileMenu { display: flex }
@@ -6545,18 +6540,17 @@ html[lang=ml] header #langToggleLabel, html[lang=ml] header #langToggleMenuIcon 
   font-size: 0 !important; line-height: 0 !important;
   background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='60 -552 528 564'%3E%3Cpath stroke='black' stroke-width='24' stroke-linejoin='round' d='M72 -12V-308Q72 -420 137.5 -480Q203 -540 324 -540Q446 -540 511 -480Q576 -420 576 -308V-15H546V-308Q546 -409 489.5 -460.5Q433 -512 324 -512Q215 -512 158.5 -460.5Q102 -409 102 -308V-12ZM72 0V-26H576V0ZM125 -16Q160 -26 197 -50Q234 -74 265.5 -108.5Q297 -143 316.5 -185Q336 -227 336 -273Q336 -319 319 -346Q302 -373 276.5 -384.5Q251 -396 226 -396Q189 -396 161 -377.5Q133 -359 117.5 -330.5Q102 -302 102 -271L88 -294Q89 -328 107 -357Q125 -386 156 -404.5Q187 -423 227 -423Q266 -423 298 -406.5Q330 -390 348.5 -356.5Q367 -323 367 -273Q367 -226 348 -181Q329 -136 298 -99Q267 -62 230 -37.5Q193 -13 157 -6Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='60 -552 528 564'%3E%3Cpath stroke='black' stroke-width='24' stroke-linejoin='round' d='M72 -12V-308Q72 -420 137.5 -480Q203 -540 324 -540Q446 -540 511 -480Q576 -420 576 -308V-15H546V-308Q546 -409 489.5 -460.5Q433 -512 324 -512Q215 -512 158.5 -460.5Q102 -409 102 -308V-12ZM72 0V-26H576V0ZM125 -16Q160 -26 197 -50Q234 -74 265.5 -108.5Q297 -143 316.5 -185Q336 -227 336 -273Q336 -319 319 -346Q302 -373 276.5 -384.5Q251 -396 226 -396Q189 -396 161 -377.5Q133 -359 117.5 -330.5Q102 -302 102 -271L88 -294Q89 -328 107 -357Q125 -386 156 -404.5Q187 -423 227 -423Q266 -423 298 -406.5Q330 -390 348.5 -356.5Q367 -323 367 -273Q367 -226 348 -181Q329 -136 298 -99Q267 -62 230 -37.5Q193 -13 157 -6Z'/%3E%3C/svg%3E") center / contain no-repeat
 }
-/* 7. The four header buttons (search, music, language, theme): identical size, shape and colour, icons centred */
-header #searchToggle, header #musicToggle, header #langToggle, header #themeToggle {
+/* 7. The three header buttons (search, language, theme): identical size, shape and colour, icons centred */
+header #searchToggle, header #langToggle, header #themeToggle {
   box-sizing: border-box; flex: none; width: 2.25rem !important; height: 2.25rem !important; min-width: 0; padding: 0; margin: 0;
   align-items: center; justify-content: center; position: relative; overflow: hidden; line-height: 1;
   background: var(--glass-fill) !important; border-color: var(--glass-border) !important; box-shadow: none !important; transform: none !important
 }
 @media (min-width: 640px) {
-  header #searchToggle, header #musicToggle, header #langToggle, header #themeToggle { width: 2.5rem !important; height: 2.5rem !important }
+  header #searchToggle, header #langToggle, header #themeToggle { width: 2.5rem !important; height: 2.5rem !important }
 }
-header #searchToggle svg, header #musicToggle svg, header #themeToggle svg { display: block; flex: none; width: 1rem; height: 1rem; margin: 0 }
-header #musicToggle svg.hidden, header #themeToggle svg.hidden { display: none }
-header #searchToggle svg *, header #musicToggle svg *, header #themeToggle svg * { stroke-width: 1.5 }
+header #searchToggle svg, header #themeToggle svg { display: block; flex: none; width: 1rem; height: 1rem; margin: 0 } header #themeToggle svg.hidden { display: none }
+header #searchToggle svg *, header #themeToggle svg * { stroke-width: 1.5 }
 header #searchToggle svg { transform: translate(-.33px, -.33px) }
 header .flex.items-center.gap-2.shrink-0 { align-items: center }
 /* 8. Malayalam is never letter-spaced (tracking breaks up the conjuncts): normal spacing for all text on every page, like the header */
@@ -6708,11 +6702,7 @@ c390 -3 436 -5 472 -21 86 -39 145 -122 145 -206 0 -43 -5 -55 -34 -85 -43
         <circle cx="11" cy="11" r="7"></circle>
         <path d="m21 21-4.3-4.3"></path></svg></button> <button class="hidden w-9 h-9 rounded-full border border-line dark:border-white/15 items-center justify-center text-body/70 dark:text-ivory/70 hover:border-sage-dark dark:hover:border-sage hover:text-sage-dark dark:hover:text-sage transition-colors" id="searchToggleMobile" aria-label="Search the directory"><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="7"></circle>
-        <path d="m21 21-4.3-4.3"></path></svg></button> <button class="hidden md:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line dark:border-white/15 items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="musicToggle" aria-label="Pause background music" title="Pause background music"><svg class="icon-sound-on w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z"></path>
-        <path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"></path></svg> <svg class="icon-sound-off w-4 h-4 hidden" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z"></path>
-        <path d="M15.5 9.5l4.5 4.5M20 9.5l-4.5 4.5"></path></svg></button> <button class="hidden md:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line dark:border-white/15 items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="langToggle" aria-label="Switch to Malayalam" title="Switch to Malayalam"><span id="langToggleLabel" class="font-serif text-[15px] font-normal">Aa</span></button> <button class="hidden md:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line dark:border-white/15 items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon-sun w-4 h-4" viewbox="0 0 24 24" fill="none">
+        <path d="m21 21-4.3-4.3"></path></svg></button><button class="hidden md:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line dark:border-white/15 items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="langToggle" aria-label="Switch to Malayalam" title="Switch to Malayalam"><span id="langToggleLabel" class="font-serif text-[15px] font-normal">Aa</span></button> <button class="hidden md:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line dark:border-white/15 items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon-sun w-4 h-4" viewbox="0 0 24 24" fill="none">
         <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"></circle>
         <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg> <svg class="icon-moon w-4 h-4 hidden" viewbox="0 0 24 24" fill="none">
         <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></button> <button class="md:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-body/70 dark:text-ivory/70" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg class="w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
@@ -6723,11 +6713,7 @@ c390 -3 436 -5 472 -21 86 -39 145 -122 145 -206 0 -43 -5 -55 -34 -85 -43
     <div id="mobileMenu" class="mobile-menu-panel md:hidden border-l border-line dark:border-white/10 bg-ivory dark:bg-midnight px-6 pt-12 pb-6 flex flex-col gap-4 font-serif text-base" role="dialog" aria-modal="true" aria-label="Menu">
       <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2">
-          <button class="w-9 h-9 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="musicToggleMenuItem" aria-label="Pause background music" title="Pause background music"><svg class="icon-sound-on w-4 h-4" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z"></path>
-          <path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"></path></svg> <svg class="icon-sound-off w-4 h-4 hidden" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z"></path>
-          <path d="M15.5 9.5l4.5 4.5M20 9.5l-4.5 4.5"></path></svg></button> <button class="w-9 h-9 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="langToggleMenuItem" aria-label="Switch to Malayalam" title="Switch to Malayalam"><span class="font-serif text-[15px] font-normal shrink-0" id="langToggleMenuIcon">Aa</span></button> <button class="w-9 h-9 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="themeToggleMenuItem" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon-sun w-4 h-4" viewbox="0 0 24 24" fill="none">
+<button class="w-9 h-9 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="langToggleMenuItem" aria-label="Switch to Malayalam" title="Switch to Malayalam"><span class="font-serif text-[15px] font-normal shrink-0" id="langToggleMenuIcon">Aa</span></button> <button class="w-9 h-9 rounded-full border border-line dark:border-white/15 flex items-center justify-center text-body/70 dark:text-ivory/70 hover:border-ink dark:hover:border-ivory hover:text-ink dark:hover:text-ivory transition-colors" id="themeToggleMenuItem" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon-sun w-4 h-4" viewbox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"></circle>
           <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg> <svg class="icon-moon w-4 h-4 hidden" viewbox="0 0 24 24" fill="none">
           <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></button>
@@ -7083,32 +7069,6 @@ c390 -3 436 -5 472 -21 86 -39 145 -122 145 -206 0 -43 -5 -55 -34 -85 -43
     var e = document.documentElement.classList.contains("dark");
     t.classList.toggle("hidden", e), n.classList.toggle("hidden", !e)
   }
-  }(),
-  function() {
-  var e = document.getElementById("bgMusic"),
-    t = document.getElementById("musicToggle");
-  if (e && t) {
-    var n = t.querySelector(".icon-sound-on"),
-      a = t.querySelector(".icon-sound-off");
-    e.addEventListener("play", c), e.addEventListener("pause", c), c();
-    var l = null;
-    t.addEventListener("click", function(t) {
-      t.stopPropagation(), e.paused ? (e.volume = 0, e.play(), function() {
-        if (!l) {
-          var t = e.volume || 0,
-            n = .5 / 420;
-          l = setInterval(function() {
-            (t += n) >= .5 && (t = .5, clearInterval(l), l = null), e.volume = t
-          }, 100)
-        }
-      }()) : (l && (clearInterval(l), l = null), e.pause())
-    })
-  }
-
-  function c() {
-    var l = !e.paused;
-    n.classList.toggle("hidden", !l), a.classList.toggle("hidden", l), t.setAttribute("aria-label", l ? "Pause background music" : "Play background music"), t.setAttribute("title", l ? "Pause background music" : "Play background music")
-  }
   }()
   </script>
   <script>
@@ -7247,21 +7207,10 @@ c390 -3 436 -5 472 -21 86 -39 145 -122 145 -206 0 -43 -5 -55 -34 -85 -43
   <script>
 
   ! function() {
-  var mi = document.getElementById("musicToggleMenuItem"),
-    li = document.getElementById("langToggleMenuItem"),
+  var li = document.getElementById("langToggleMenuItem"),
     ti = document.getElementById("themeToggleMenuItem"),
-    mb = document.getElementById("musicToggle"),
     lb = document.getElementById("langToggle"),
     tb = document.getElementById("themeToggle");
-
-  function syncMusic() {
-    if (mi && mb) {
-      var p = "Pause background music" === mb.getAttribute("aria-label"),
-        on = mi.querySelector(".icon-sound-on"),
-        off = mi.querySelector(".icon-sound-off");
-      on && on.classList.toggle("hidden", !p), off && off.classList.toggle("hidden", p)
-    }
-  }
 
   function syncTheme() {
     if (ti) {
@@ -7277,17 +7226,15 @@ c390 -3 436 -5 472 -21 86 -39 145 -122 145 -206 0 -43 -5 -55 -34 -85 -43
       }
     }
   }
-  mi && mb && mi.addEventListener("click", function() {
-    mb.click(), setTimeout(syncMusic, 30)
-  }), li && lb && li.addEventListener("click", function() {
+  li && lb && li.addEventListener("click", function() {
     lb.click()
   }), ti && tb && ti.addEventListener("click", function() {
     tb.click(), syncTheme()
   });
   var mmb = document.getElementById("mobileMenuBtn");
   mmb && mmb.addEventListener("click", function() {
-    syncMusic(), syncTheme()
-  }), syncMusic(), syncTheme()
+    syncTheme()
+  }), syncTheme()
   }()
   </script>
   <div id="mainContent">
@@ -8966,7 +8913,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
 
   // Ripple on press for glass buttons.
   (function() {
-  var SEL = '#themeToggle,#musicToggle,#searchToggle,#searchToggleMobile,#backToTop,' +
+  var SEL = '#themeToggle,#searchToggle,#searchToggleMobile,#backToTop,' +
     '#tlPrev,#tlNext,#discoverBtn,#nearestBtn,#locateBtn';
   document.addEventListener('pointerdown', function(e) {
     var el = e.target.closest ? e.target.closest(SEL) : null;
@@ -8989,7 +8936,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
   (function() {
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return; // skip touch
-  var ids = ['discoverBtn', 'nearestBtn', 'locateBtn', 'backToTop', 'themeToggle', 'musicToggle'];
+  var ids = ['discoverBtn', 'nearestBtn', 'locateBtn', 'backToTop', 'themeToggle'];
   var els = ids.map(function(id) {
     return document.getElementById(id);
   }).filter(Boolean);
@@ -9732,7 +9679,7 @@ html[lang="ml"] .tdc .tdc-up a{grid-template-columns:5.6rem minmax(0,1fr)}
   window.SM = function (en, ml) { return isML() ? ml : en; };
   var DIO = {"Malabar": "മലബാർ", "Southwest America": "സൗത്ത്-വെസ്റ്റ് അമേരിക്ക", "Kottayam Central": "കോട്ടയം-സെൻട്രൽ", "Thrissur": "തൃശ്ശൂർ", "Adoor-Kadampanad": "അടൂർ-കടമ്പനാട്", "Thiruvananthapuram": "തിരുവനന്തപുരം", "Kottarakkara-Punalur": "കൊട്ടാരക്കര-പുനലൂർ", "Angamaly": "അങ്കമാലി", "Knanaya": "ക്നാനായ", "Mavelikara": "മാവേലിക്കര", "Kottayam": "കോട്ടയം", "Bangalore": "ബാംഗ്ലൂർ", "Kochi": "കൊച്ചി", "Niranam": "നിരണം", "Kollam": "കൊല്ലം", "Evangelistic Association of the East": "പൗരസ്ത്യ സുവിശേഷ സമാജം", "Kunnamkulam": "കുന്നംകുളം", "Northeast America": "നോർത്ത്-ഈസ്റ്റ് അമേരിക്ക", "Thumpamon": "തുമ്പമൺ", "Calcutta": "കൽക്കട്ട", "Chengannur": "ചെങ്ങന്നൂർ", "Kandanad West": "കണ്ടനാട്-വെസ്റ്റ്", "Delhi": "ഡൽഹി", "Nilackal": "നിലയ്ക്കൽ", "Asia-Pacific": "ഏഷ്യ-പസഫിക്", "Kandanad East": "കണ്ടനാട്-ഈസ്റ്റ്", "Idukki": "ഇടുക്കി", "UK-Europe-Africa": "യു.കെ-യൂറോപ്പ്", "Sulthan Bathery": "സുൽത്താൻ ബത്തേരി", "Brahmavar": "ബ്രഹ്മവാർ", "Canada": "കാനഡ", "Bombay": "മുംബൈ", "Ahmedabad": "അഹമ്മദാബാദ്", "Madras": "ചെന്നൈ", "Proprietary Churches": "കുടുംബപള്ളികൾ", "Monasteries & General": "ആശ്രമങ്ങളും പൊതുവായവയും"};
   window.DIO = function (n) { return isML() && DIO[n] ? DIO[n] : n; };
-  var E2M = {"Verified director": "സ്ഥിരീകരിച്ച ഡയറക്ടർ", "Back to top": "മുകളിലേക്ക് മടങ്ങുക", "Pause background music": "പശ്ചാത്തല സംഗീതം നിർത്തുക", "Play background music": "പശ്ചാത്തല സംഗീതം പ്ലേ ചെയ്യുക", "Search the directory": "വിവരസൂചികയിൽ തിരയുക", "Switch to Malayalam": "മലയാളത്തിലേക്ക് മാറുക", "Switch to English": "ഇംഗ്ലീഷിലേക്ക് മാറുക", "Toggle dark mode": "ഡാർക്ക് മോഡ് മാറ്റുക", "Close menu": "മെനു അടയ്ക്കുക", "Open menu": "മെനു തുറക്കുക", "Menu": "മെനു", "Table of contents": "ഉള്ളടക്കപ്പട്ടിക", "Contents": "ഉള്ളടക്കം", "Article number": "വകുപ്പ് നമ്പർ", "Back to the list of dioceses": "ഭദ്രാസനങ്ങളുടെ പട്ടികയിലേക്ക് മടങ്ങുക", "Close": "അടയ്ക്കുക", "Dioceses": "ഭദ്രാസനങ്ങൾ", "Map of the seven dioceses, 1906": "ഏഴ് ഭദ്രാസനങ്ങളുടെ ഭൂപടം, 1906", "View all results": "എല്ലാ ഫലങ്ങളും കാണുക", "View all results (Enter)": "എല്ലാ ഫലങ്ങളും കാണുക (Enter)", "Search": "തിരയുക", "Search a location on the map": "ഭൂപടത്തിൽ ഒരു സ്ഥലം തിരയുക", "Search results": "തിരയൽ ഫലങ്ങൾ", "Kerala population versus diaspora population, 1901 to 2026": "കേരളത്തിലെ ജനസംഖ്യയും പ്രവാസി ജനസംഖ്യയും, 1901 മുതൽ 2026 വരെ", "Net membership change by decade": "ദശകം തോറുമുള്ള അംഗസംഖ്യയിലെ ആകെ മാറ്റം", "Worldwide population growth rate by decade": "ദശകം തോറുമുള്ള ലോകവ്യാപക ജനസംഖ്യാ വളർച്ചാനിരക്ക്", "Worldwide population, 1901 to 2026": "ലോകവ്യാപക ജനസംഖ്യ, 1901 മുതൽ 2026 വരെ", "Departures from the Church by decade, broken down by destination, with conversions in shown as a line": "ദശകം തോറും സഭ വിട്ടുപോയവർ, പോയ ഇടം തിരിച്ച്; സഭയിലേക്കു വന്ന മതപരിവർത്തനങ്ങൾ ഒരു വരയായി കാണിച്ചിരിക്കുന്നു", "Scrollable tools: locate nearest parish, request Qurbana, discover a parish at random": "സ്ക്രോൾ ചെയ്യാവുന്ന ഉപകരണങ്ങൾ: അടുത്തുള്ള ഇടവക കണ്ടെത്തുക, കുർബാന അഭ്യർത്ഥിക്കുക, ഒരു ഇടവക ക്രമരഹിതമായി കണ്ടെത്തുക"}, M2E = {};
+  var E2M = {"Verified director": "സ്ഥിരീകരിച്ച ഡയറക്ടർ", "Back to top": "മുകളിലേക്ക് മടങ്ങുക", "Search the directory": "വിവരസൂചികയിൽ തിരയുക", "Switch to Malayalam": "മലയാളത്തിലേക്ക് മാറുക", "Switch to English": "ഇംഗ്ലീഷിലേക്ക് മാറുക", "Toggle dark mode": "ഡാർക്ക് മോഡ് മാറ്റുക", "Close menu": "മെനു അടയ്ക്കുക", "Open menu": "മെനു തുറക്കുക", "Menu": "മെനു", "Table of contents": "ഉള്ളടക്കപ്പട്ടിക", "Contents": "ഉള്ളടക്കം", "Article number": "വകുപ്പ് നമ്പർ", "Back to the list of dioceses": "ഭദ്രാസനങ്ങളുടെ പട്ടികയിലേക്ക് മടങ്ങുക", "Close": "അടയ്ക്കുക", "Dioceses": "ഭദ്രാസനങ്ങൾ", "Map of the seven dioceses, 1906": "ഏഴ് ഭദ്രാസനങ്ങളുടെ ഭൂപടം, 1906", "View all results": "എല്ലാ ഫലങ്ങളും കാണുക", "View all results (Enter)": "എല്ലാ ഫലങ്ങളും കാണുക (Enter)", "Search": "തിരയുക", "Search a location on the map": "ഭൂപടത്തിൽ ഒരു സ്ഥലം തിരയുക", "Search results": "തിരയൽ ഫലങ്ങൾ", "Kerala population versus diaspora population, 1901 to 2026": "കേരളത്തിലെ ജനസംഖ്യയും പ്രവാസി ജനസംഖ്യയും, 1901 മുതൽ 2026 വരെ", "Net membership change by decade": "ദശകം തോറുമുള്ള അംഗസംഖ്യയിലെ ആകെ മാറ്റം", "Worldwide population growth rate by decade": "ദശകം തോറുമുള്ള ലോകവ്യാപക ജനസംഖ്യാ വളർച്ചാനിരക്ക്", "Worldwide population, 1901 to 2026": "ലോകവ്യാപക ജനസംഖ്യ, 1901 മുതൽ 2026 വരെ", "Departures from the Church by decade, broken down by destination, with conversions in shown as a line": "ദശകം തോറും സഭ വിട്ടുപോയവർ, പോയ ഇടം തിരിച്ച്; സഭയിലേക്കു വന്ന മതപരിവർത്തനങ്ങൾ ഒരു വരയായി കാണിച്ചിരിക്കുന്നു", "Scrollable tools: locate nearest parish, request Qurbana, discover a parish at random": "സ്ക്രോൾ ചെയ്യാവുന്ന ഉപകരണങ്ങൾ: അടുത്തുള്ള ഇടവക കണ്ടെത്തുക, കുർബാന അഭ്യർത്ഥിക്കുക, ഒരു ഇടവക ക്രമരഹിതമായി കണ്ടെത്തുക"}, M2E = {};
   Object.keys(E2M).forEach(function (k) { M2E[E2M[k]] = k; });
   function conv(v, ml) {
     if (ml) { if (E2M[v]) return E2M[v]; var a = /^Article (\d+)$/.exec(v); return a ? "വകുപ്പ് " + a[1] : v; }

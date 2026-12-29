@@ -111,7 +111,7 @@
    ============================================================ */
 
 /* ---------- glass icon / action buttons ---------- */
-#themeToggle,#musicToggle,#searchToggle,#searchToggleMobile,#backToTop,
+#themeToggle,#searchToggle,#searchToggleMobile,#backToTop,
 #tlPrev,#tlNext,#locateBtn{
   position:relative;overflow:hidden;
   -webkit-backdrop-filter:blur(12px) saturate(160%);
@@ -120,11 +120,11 @@
   transition:transform .3s cubic-bezier(.16,.8,.24,1),box-shadow .3s ease,background .3s ease,border-color .3s ease;
 }
 #discoverBtn,#nearestBtn{position:relative;overflow:hidden;}
-#themeToggle:hover,#musicToggle:hover,#searchToggle:hover,#searchToggleMobile:hover,#backToTop:hover,
+#themeToggle:hover,#searchToggle:hover,#searchToggleMobile:hover,#backToTop:hover,
 #tlPrev:hover,#tlNext:hover,#discoverBtn:hover,#nearestBtn:hover,#locateBtn:hover{
   box-shadow:0 10px 24px -10px rgba(17,24,39,.35);
 }
-.dark #themeToggle:hover,.dark #musicToggle:hover,.dark #searchToggle:hover,.dark #searchToggleMobile:hover,.dark #backToTop:hover,
+.dark #themeToggle:hover,.dark #searchToggle:hover,.dark #searchToggleMobile:hover,.dark #backToTop:hover,
 .dark #tlPrev:hover,.dark #tlNext:hover,.dark #discoverBtn:hover,.dark #nearestBtn:hover,.dark #locateBtn:hover{
   box-shadow:0 10px 26px -10px rgba(0,0,0,.6);
 }
@@ -212,7 +212,7 @@
 #dioceseGrid>.diocese-chip,#nationGrid>a,
 #clergy .grid.gap-px>a,#numbers .grid.border-t>a,
 .glass-pill,.report-lamp,.globe-zoom-controls,.back-to-top,
-#themeToggle,#musicToggle,#searchToggle,#searchToggleMobile,#tlPrev,#tlNext,#locateBtn,
+#themeToggle,#searchToggle,#searchToggleMobile,#tlPrev,#tlNext,#locateBtn,
 .neo-input,.neo-btn,.diocese-search__input{
   background:var(--glass-fill)!important;
   border-color:var(--glass-border)!important;
@@ -227,7 +227,7 @@
 #dioceseGrid>.diocese-chip:hover,#nationGrid>a:hover,
 #clergy .grid.gap-px>a:hover,#numbers .grid.border-t>a:hover,
 .premium-card:hover,.glass-link-card:hover,
-#themeToggle:hover,#musicToggle:hover,#searchToggle:hover,#searchToggleMobile:hover,#backToTop:hover,
+#themeToggle:hover,#searchToggle:hover,#searchToggleMobile:hover,#backToTop:hover,
 #tlPrev:hover,#tlNext:hover,#discoverBtn:hover,#nearestBtn:hover,#locateBtn:hover{
   box-shadow:none!important;
   transform:none!important;
@@ -288,9 +288,6 @@ html body section .page-hero{background:transparent!important;border:0!important
 html body section .page-hero::after{display:none!important}
 </style>
 </head><body class="bg-ivory dark:bg-midnight text-body dark:text-ivory/85 font-sans transition-colors duration-300"><a href="#hero" class="skip-link">Skip to content</a><div id="loadVeil" class="load-veil" aria-hidden="true"><span class="load-mark"></span></div><div class="grain-overlay" aria-hidden="true"></div><button type="button" class="back-to-top" id="backToTop" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><script>!function(){var t=document.getElementById("backToTop");function o(){var o=document.documentElement,n=o.scrollTop;t&&t.classList.toggle("is-visible",n>700)}t&&t.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})}),document.addEventListener("scroll",o,{passive:!0}),window.addEventListener("resize",o),o()}()</script><script>!function(){var e=document.getElementById("loadVeil");if(e){var t=!1;window.addEventListener("load",d),setTimeout(d,1400)}function d(){t||(t=!0,e.classList.add("is-hidden"),setTimeout(function(){e.parentNode&&e.parentNode.removeChild(e)},900))}}()</script><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
-<audio id="bgMusic" loop style="display:none">
-  <source src="audio.mp3" type="audio/mpeg">
-</audio>
 <style>
 /* Fix: fixed, z-[100], pt-24, and sm:pt-32 are not present in this
    build's compiled Tailwind output, so the command-palette overlay
@@ -346,7 +343,7 @@ html body section .page-hero::after{display:none!important}
      Loaded from header.html at runtime so every page shares one
      copy, instead of this page carrying its own separate copy. -->
 <div id="site-header"></div>
-<script>!function(){var t="site-lang",e=document.getElementById("langToggle"),a=document.getElementById("langToggleLabel");if(e&&a){window.currentSiteLang=function(){return"ml"===document.documentElement.getAttribute("lang")?"ml":"en"},window.formatEraLabel=function(t,e){var a=parseInt(t,10);return a<0?"ml"===e?"ക്രി.മു. "+Math.abs(a):Math.abs(a)+" BCE":"ml"===e?"ക്രി.വ. "+a:a+" CE"};var l=null;try{l=localStorage.getItem(t)}catch(t){}var n="ml"===l?"ml":"en";o(n),"loading"===document.readyState&&document.addEventListener("DOMContentLoaded",function(){o(n)}),window.addEventListener("load",function(){o(n)}),e.addEventListener("click",function(){n="ml"===document.documentElement.getAttribute("lang")?"en":"ml";try{localStorage.setItem(t,n)}catch(t){}o(n)})}function o(t){document.documentElement.setAttribute("lang","ml"===t?"ml":"en"),document.querySelectorAll("[data-en][data-ml]").forEach(function(e){e.textContent="ml"===t?e.getAttribute("data-ml"):e.getAttribute("data-en"),e.style.fontFamily="ml"===t?"Arima, serif":""}),document.querySelectorAll("[data-en-html][data-ml-html]").forEach(function(e){e.innerHTML="ml"===t?e.getAttribute("data-ml-html"):e.getAttribute("data-en-html"),e.style.fontFamily="ml"===t?"Arima, serif":""}),document.querySelectorAll("[data-en-placeholder][data-ml-placeholder]").forEach(function(e){e.setAttribute("placeholder","ml"===t?e.getAttribute("data-ml-placeholder"):e.getAttribute("data-en-placeholder"))}),document.querySelectorAll(".tl-year[data-tl-year]").forEach(function(e){e.textContent=window.formatEraLabel(e.getAttribute("data-tl-year"),t)}),"ml"===t?(a.textContent="മ",a.style.fontFamily="Arima, serif",a.className="text-[15px]",e.setAttribute("aria-label","Switch to English"),e.setAttribute("title","Switch to English")):(a.textContent="Aa",a.style.fontFamily="",a.className="font-serif text-[15px] font-normal",e.setAttribute("aria-label","Switch to Malayalam"),e.setAttribute("title","Switch to Malayalam"))}}()</script><script>!function(){var e=document.getElementById("themeToggle");if(e){var t=e.querySelector(".icon-sun"),n=e.querySelector(".icon-moon");c(),e.addEventListener("click",function(){var e=document.documentElement.classList.toggle("dark");localStorage.setItem("malankara-theme",e?"dark":"light"),c()});}function c(){var e=document.documentElement.classList.contains("dark");t.classList.toggle("hidden",e),n.classList.toggle("hidden",!e)}}(),function(){var e=document.getElementById("bgMusic"),t=document.getElementById("musicToggle");if(e&&t){var n=t.querySelector(".icon-sound-on"),a=t.querySelector(".icon-sound-off");e.addEventListener("play",c),e.addEventListener("pause",c),c();var l=null;t.addEventListener("click",function(t){t.stopPropagation(),e.paused?(e.volume=0,e.play(),function(){if(!l){var t=e.volume||0,n=.5/420;l=setInterval(function(){(t+=n)>=.5&&(t=.5,clearInterval(l),l=null),e.volume=t},100)}}()):(l&&(clearInterval(l),l=null),e.pause())})}function c(){var l=!e.paused;n.classList.toggle("hidden",!l),a.classList.toggle("hidden",l),t.setAttribute("aria-label",l?"Pause background music":"Play background music"),t.setAttribute("title",l?"Pause background music":"Play background music")}}()</script><style>
+<script>!function(){var t="site-lang",e=document.getElementById("langToggle"),a=document.getElementById("langToggleLabel");if(e&&a){window.currentSiteLang=function(){return"ml"===document.documentElement.getAttribute("lang")?"ml":"en"},window.formatEraLabel=function(t,e){var a=parseInt(t,10);return a<0?"ml"===e?"ക്രി.മു. "+Math.abs(a):Math.abs(a)+" BCE":"ml"===e?"ക്രി.വ. "+a:a+" CE"};var l=null;try{l=localStorage.getItem(t)}catch(t){}var n="ml"===l?"ml":"en";o(n),"loading"===document.readyState&&document.addEventListener("DOMContentLoaded",function(){o(n)}),window.addEventListener("load",function(){o(n)}),e.addEventListener("click",function(){n="ml"===document.documentElement.getAttribute("lang")?"en":"ml";try{localStorage.setItem(t,n)}catch(t){}o(n)})}function o(t){document.documentElement.setAttribute("lang","ml"===t?"ml":"en"),document.querySelectorAll("[data-en][data-ml]").forEach(function(e){e.textContent="ml"===t?e.getAttribute("data-ml"):e.getAttribute("data-en"),e.style.fontFamily="ml"===t?"Arima, serif":""}),document.querySelectorAll("[data-en-html][data-ml-html]").forEach(function(e){e.innerHTML="ml"===t?e.getAttribute("data-ml-html"):e.getAttribute("data-en-html"),e.style.fontFamily="ml"===t?"Arima, serif":""}),document.querySelectorAll("[data-en-placeholder][data-ml-placeholder]").forEach(function(e){e.setAttribute("placeholder","ml"===t?e.getAttribute("data-ml-placeholder"):e.getAttribute("data-en-placeholder"))}),document.querySelectorAll(".tl-year[data-tl-year]").forEach(function(e){e.textContent=window.formatEraLabel(e.getAttribute("data-tl-year"),t)}),"ml"===t?(a.textContent="മ",a.style.fontFamily="Arima, serif",a.className="text-[15px]",e.setAttribute("aria-label","Switch to English"),e.setAttribute("title","Switch to English")):(a.textContent="Aa",a.style.fontFamily="",a.className="font-serif text-[15px] font-normal",e.setAttribute("aria-label","Switch to Malayalam"),e.setAttribute("title","Switch to Malayalam"))}}()</script><script>!function(){var e=document.getElementById("themeToggle");if(e){var t=e.querySelector(".icon-sun"),n=e.querySelector(".icon-moon");c(),e.addEventListener("click",function(){var e=document.documentElement.classList.toggle("dark");localStorage.setItem("malankara-theme",e?"dark":"light"),c()});}function c(){var e=document.documentElement.classList.contains("dark");t.classList.toggle("hidden",e),n.classList.toggle("hidden",!e)}}()</script><style>
 .director-card{display:flex;flex-direction:column;position:relative}
 .director-card__photo{display:block;width:100%;height:220px;object-fit:cover;object-position:center 22%}
 .verified-badge{position:absolute;top:10px;right:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 6px;border-radius:9999px;background:rgba(16,20,13,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(186,148,80,.6);font-family:Inter,system-ui,sans-serif;font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#f7f5ee;line-height:1;white-space:nowrap;pointer-events:none}

@@ -10,8 +10,7 @@
    Handles:
      - theme toggle (dark/light)
      - mobile menu open/close
-     - background music toggle
-     - language toggle: swaps the manually-translated [data-en]/
+       - language toggle: swaps the manually-translated [data-en]/
        [data-ml] text on the page (no machine translation).
      - sitewide search: a search box that, on Enter, opens the full
        results page on the homepage (index.html?q=...). The results
@@ -99,80 +98,6 @@
       a.addEventListener("click", closeMenu);
     });
     window.__closeMobileMenu = closeMenu;
-  }
-
-  function initMusic() {
-    var music = document.getElementById("bgMusic");
-    var mbtn = document.getElementById("musicToggle");
-    if (!mbtn) return;
-    if (!music) {
-      /* Pages without their own <audio> get one on demand, so the music
-         button works everywhere. Nothing loads or plays until pressed. */
-      music = document.createElement("audio");
-      music.id = "bgMusic";
-      music.loop = true;
-      music.preload = "none";
-      music.src = "audio.mp3";
-      document.body.appendChild(music);
-    }
-    var onIcon = mbtn.querySelector(".icon-sound-on");
-    var offIcon = mbtn.querySelector(".icon-sound-off");
-    var fadeTimer = null;
-
-    function sync() {
-      var playing = !music.paused;
-      if (onIcon) onIcon.classList.toggle("hidden", !playing);
-      if (offIcon) offIcon.classList.toggle("hidden", playing);
-      mbtn.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
-      mbtn.setAttribute("title", playing ? "Pause background music" : "Play background music");
-      syncMusicMenuItem();
-    }
-    music.addEventListener("play", sync);
-    music.addEventListener("pause", sync);
-    sync();
-    mbtn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      if (music.paused) {
-        music.volume = 0;
-        music.play().catch(function () {});
-        if (!fadeTimer) {
-          var v = music.volume || 0;
-          var step = 0.5 / 420;
-          fadeTimer = setInterval(function () {
-            v += step;
-            if (v >= 0.5) {
-              v = 0.5;
-              clearInterval(fadeTimer);
-              fadeTimer = null;
-            }
-            music.volume = v;
-          }, 100);
-        }
-      } else {
-        if (fadeTimer) {
-          clearInterval(fadeTimer);
-          fadeTimer = null;
-        }
-        music.pause();
-      }
-    });
-
-    var mi = document.getElementById("musicToggleMenuItem");
-    function syncMusicMenuItem() {
-      if (!mi) return;
-      var playing = mbtn.getAttribute("aria-label") === "Pause background music";
-      var on = mi.querySelector(".icon-sound-on");
-      var off = mi.querySelector(".icon-sound-off");
-      if (on) on.classList.toggle("hidden", !playing);
-      if (off) off.classList.toggle("hidden", playing);
-    }
-    if (mi) {
-      syncMusicMenuItem();
-      mi.addEventListener("click", function () {
-        mbtn.click();
-        setTimeout(syncMusicMenuItem, 30);
-      });
-    }
   }
 
   /* ---------------- Language toggle ---------------- */
@@ -414,7 +339,6 @@
   function initAll() {
     initTheme();
     initMobileMenu();
-    initMusic();
     initLang();
     initSearch();
   }
@@ -428,14 +352,13 @@
   }
 
   /* Exposed so a page can pick exactly what it needs: most pages
-     already wire their own theme/menu/music toggles inline (to
+     already wire their own theme/menu toggles inline (to
      avoid double-binding the same button twice), and only need
      SiteCommon.initLang() + SiteCommon.initSearch() added. A page
      with no existing wiring at all can call SiteCommon.initAll(). */
   window.SiteCommon = {
     initTheme: function () { run(initTheme); },
     initMobileMenu: function () { run(initMobileMenu); },
-    initMusic: function () { run(initMusic); },
     initLang: function () { run(initLang); },
     initSearch: function () { run(initSearch); },
     initAll: function () { run(initAll); },
