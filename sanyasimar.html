@@ -118,6 +118,72 @@ html.dark .pgnote .pgnote-body{background:rgba(255,255,255,.04);border-color:rgb
 html.dark .pgnote .pgnote-body p{color:rgba(247,245,238,.7)}
 html[lang="ml"] .pgnote>summary{letter-spacing:normal;text-transform:none;font-size:12px}
 </style>
+<style id="mp-style">
+/* Monks and Nuns pages: collapsible community panels, tile jump grid, search. Presentation only; the card markup is unchanged. */
+.mp-tools{display:flex;gap:.6rem;align-items:center;margin:0 0 1rem}
+.mp-search{position:relative;flex:1;min-width:0;display:block}
+.mp-search svg{position:absolute;left:15px;top:50%;width:16px;height:16px;transform:translateY(-50%);stroke:#8a9680;fill:none;stroke-width:1.8;stroke-linecap:round;pointer-events:none}
+.mp-search input{width:100%;box-sizing:border-box;border:1px solid #dbe1d2;border-radius:999px;background:#faf8f2;padding:.72rem 1rem .72rem 2.6rem;font:14px/1.3 Inter,system-ui,sans-serif;color:#333a2d;outline:0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.mp-search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.mp-search input:focus{border-color:#7a9e7e;box-shadow:0 0 0 3px rgba(122,158,126,.18)}
+.mp-toggle{flex-shrink:0;border:1px solid #dbe1d2;border-radius:999px;background:#faf8f2;padding:.7rem 1.1rem;font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#4a5d3d;cursor:pointer;transition:background .2s;-webkit-tap-highlight-color:transparent}
+.mp-toggle:hover{background:#f0ede5}
+.mp-toggle .mp-t-close{display:none}
+.mp-toggle.is-open .mp-t-open{display:none}
+.mp-toggle.is-open .mp-t-close{display:inline}
+html[lang="ml"] .mp-toggle{letter-spacing:normal}
+.mp-none{margin:2rem 0;text-align:center;font-size:14.5px;color:rgba(51,58,45,.7)}
+.mp-none[hidden]{display:none}
+
+/* jump list becomes the same bordered tile grid as the other clergy pages */
+.mc-jump{margin:0 0 2rem;border:1px solid #dbe1d2;border-radius:16px;overflow:hidden;background:#faf8f2}
+.mc-jump>summary{pointer-events:none;cursor:default;padding:.8rem 1.15rem;border-bottom:1px solid #dbe1d2}
+.mc-jump>summary::after{display:none}
+.mc-jump ul{display:grid;grid-template-columns:1fr;gap:0;padding:0;margin:0 -1px -1px 0}
+.mc-jump li{display:flex;min-width:0}
+.mc-jump li a{flex:1;min-width:0}
+.mc-jump li[hidden]{display:none}
+.mc-jump li a{padding:.78rem 1.1rem;border-right:1px solid #dbe1d2;border-bottom:1px solid #dbe1d2;background:#faf8f2;align-items:baseline;transition:background .25s ease}
+.mc-jump li a:hover,.mc-jump li a:focus-visible{background:#f0ede5;color:#333a2d}
+.mc-jump li a span:last-child{font-family:Marcellus,Georgia,serif;font-size:12.5px;color:#ba9450;padding-top:0;flex-shrink:0}
+@media(min-width:640px){.mc-jump ul{grid-template-columns:1fr 1fr}.mc-jump li:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* each community is a quiet panel that opens on tap */
+.mc-card{margin-bottom:.85rem;border:1px solid #dbe1d2;border-radius:16px;background:#faf8f2;overflow:hidden;scroll-margin-top:6rem;transition:border-color .25s ease}
+.mc-card:hover{border-color:#c9d2bd}
+.mc-card.mp-hide{display:none}
+.mc-card:target{animation:mpflash 1.8s ease}
+@keyframes mpflash{from{box-shadow:0 0 0 4px rgba(186,148,80,.35)}to{box-shadow:0 0 0 0 rgba(186,148,80,0)}}
+.mc-card>div:first-child{display:flex;align-items:center;gap:.75rem;margin:0;padding:1.05rem 1.2rem}
+.mc-card:has(>.mc-sub)>div:first-child{padding-bottom:.25rem}
+.mc-card>div:first-child h2{flex:1;min-width:0;line-height:1.25}
+.mc-card>div:first-child>span{font-family:Marcellus,Georgia,serif;font-size:12.5px;letter-spacing:0;color:#ba9450;flex-shrink:0}
+.mc-card>div:first-child::after{content:"";flex-shrink:0;width:8px;height:8px;margin:0 .15rem 0 .1rem;border-right:1.5px solid #8a9680;border-bottom:1.5px solid #8a9680;transform:rotate(45deg) translateY(-2px);transition:transform .2s;display:none}
+.mp-js .mc-card>div:first-child::after{display:block}
+.mc-card.open>div:first-child::after{transform:rotate(-135deg) translateY(-2px)}
+.mc-card>.mc-sub{margin:0;padding:0 1.2rem 1rem}
+.mc-card.open>.mc-sub{padding-bottom:.4rem}
+.mc-card>.mc-info{margin:.35rem 1.2rem 1rem;padding:1rem 1.15rem}
+.mc-card>.mc-fold{margin:.5rem 1.2rem .75rem}
+.mc-card>.mc-solnote{margin:.35rem 1.2rem 1rem}
+.mc-card ol.mc-members{display:block;list-style:none;margin:.2rem 1.2rem 1.15rem;padding:0}
+.mc-members li{break-inside:avoid}
+.mc-members li.mp-hit{background:rgba(186,148,80,.15);border-radius:6px}
+@media(min-width:640px){.mc-card ol.mc-members{columns:2;column-gap:2.5rem}}
+.mp-js .mc-card>div:first-child{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mp-js .mc-card>div:first-child:focus-visible{outline:2px solid #7a9e7e;outline-offset:-3px;border-radius:14px}
+.mp-js .mc-card:not(.open)>:not(:first-child):not(.mc-sub){display:none}
+.mp-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:none;padding:10px 16px;border:1px solid #dbe1d2;border-radius:999px;background:#faf8f2;color:#333a2d;font:600 12.5px Inter,sans-serif;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.mp-top.on{display:inline-flex}
+
+html.dark .mp-search input,html.dark .mp-toggle,html.dark .mc-jump,html.dark .mc-jump li a,html.dark .mc-card,html.dark .mp-top{background:#1c2531;color:#f7f5ee}
+html.dark .mp-search input,html.dark .mp-toggle,html.dark .mc-jump,html.dark .mc-jump>summary,html.dark .mc-jump li a,html.dark .mc-card,html.dark .mp-top{border-color:rgba(247,245,238,.12)}
+html.dark .mp-toggle{color:#a9bd96}
+html.dark .mp-toggle:hover,html.dark .mc-jump li a:hover,html.dark .mc-jump li a:focus-visible{background:#26303f;color:#f7f5ee}
+html.dark .mc-card:hover{border-color:rgba(247,245,238,.24)}
+html.dark .mp-none{color:rgba(248,247,244,.65)}
+html.dark .mc-members li.mp-hit{background:rgba(186,148,80,.22)}
+</style>
 </head>
 <body class="bg-ivory dark:bg-midnight text-body dark:text-ivory/85 font-sans transition-colors duration-300">
 <audio id="bgMusic" loop>
@@ -150,8 +216,10 @@ html[lang="ml"] .pgnote>summary{letter-spacing:normal;text-transform:none;font-s
 </section>
 <section class="px-5 sm:px-8 pb-16 sm:pb-24 max-w-3xl mx-auto">
 <p class="mc-assoc"><b data-en="Akhila Malankara Orthodox Sanyasa Samooham" data-ml="അഖില മലങ്കര ഓർത്തഡോക്സ് സന്യാസ സമൂഹം">Akhila Malankara Orthodox Sanyasa Samooham</b><span data-en="President: H.G. Dr. Yakoob Mar Irenaios" data-ml="അധ്യക്ഷൻ: അഭി. ഡോ. യാക്കൂബ് മാർ ഐറേനിയോസ്">President: H.G. Dr. Yakoob Mar Irenaios</span><span class="mc-credit"><span data-en="Compiled with information kindly provided by Rev. Fr. Subin Sam, Secretary of the Akhila Malankara Orthodox Sanyasa Samooham." data-ml="അഖില മലങ്കര ഓർത്തഡോക്സ് സന്യാസ സമൂഹത്തിന്റെ സെക്രട്ടറി ബഹു. സുബിൻ സാം അച്ചൻ നൽകിയ വിവരങ്ങളെ അടിസ്ഥാനമാക്കി തയ്യാറാക്കിയത്.">Compiled with information kindly provided by Rev. Fr. Subin Sam, Secretary of the Akhila Malankara Orthodox Sanyasa Samooham.</span></span></p>
-<details class="mc-jump"><summary><span data-en="Jump to a community" data-ml="ഒരു സമൂഹത്തിലേക്ക്">Jump to a community</span> <b style="font-weight:600;color:#969e8c">30</b></summary><ul>
+<div class="mp-tools"><label class="mp-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mpq" type="search" autocomplete="off" placeholder="Search monasteries, ashrams or monks" data-en-placeholder="Search monasteries, ashrams or monks" data-ml-placeholder="ദയറകളെയോ ആശ്രമങ്ങളെയോ സന്യാസിമാരെയോ തിരയുക" aria-label="Search monasteries, ashrams or monks"></label><button type="button" id="mpall" class="mp-toggle"><span class="mp-t-open" data-en="Expand all" data-ml="എല്ലാം തുറക്കുക">Expand all</span><span class="mp-t-close" data-en="Collapse all" data-ml="എല്ലാം അടയ്ക്കുക">Collapse all</span></button></div>
+<details class="mc-jump" open><summary><span data-en="Jump to a community" data-ml="ഒരു സമൂഹത്തിലേക്ക്">Jump to a community</span> <b style="font-weight:600;color:#969e8c">30</b></summary><ul>
 <li><a href="#abu-road-jyothis"><span data-en="Abu Road Epiphany Monastery" data-ml="അബു റോഡ് ജ്യോതിസ് ആശ്രമം">Abu Road Epiphany Monastery</span><span>3</span></a></li><li><a href="#attappadi-st-thomas"><span data-en="Attappadi St. Thomas Monastery (Nellipathy)" data-ml="അട്ടപ്പാടി മാർത്തോമ്മൻ ആശ്രമം (നെല്ലിപ്പതി)">Attappadi St. Thomas Monastery (Nellipathy)</span><span>4</span></a></li><li><a href="#azhutha-mount-olive"><span data-en="Azhutha Mount Olive Monastery" data-ml="അഴുത ഒലിവ്മല ആശ്രമം">Azhutha Mount Olive Monastery</span><span>5</span></a></li><li><a href="#bhilai-st-thomas"><span data-en="Bhilai St. Thomas Monastery" data-ml="ഭിലായ് മാർത്തോമ്മൻ ആശ്രമം">Bhilai St. Thomas Monastery</span><span>4</span></a></li><li><a href="#chengamanad-bethlehem"><span data-en="Chengamanad Bethlehem Monastery" data-ml="ചെങ്ങമനാട് ബേതലഹേം ആശ്രമം">Chengamanad Bethlehem Monastery</span><span>22</span></a></li><li><a href="#kallada-east-mount-carmel"><span data-en="Kallada East Mount Carmel Monastery" data-ml="കിഴക്കൻ കല്ലട കർമ്മേൽ മല ആശ്രമം">Kallada East Mount Carmel Monastery</span><span>2</span></a></li><li><a href="#kandanad-carmel"><span data-en="Kandanad Carmel Monastery" data-ml="കണ്ടനാട് കർമ്മേൽ ദയറാ">Kandanad Carmel Monastery</span><span>3</span></a></li><li><a href="#kandanad-st-gregorios"><span data-en="Kandanad St. Gregorios Monastery" data-ml="കണ്ടനാട് മാർ ഗ്രീഗോറിയോസ് ആശ്രമം">Kandanad St. Gregorios Monastery</span><span>1</span></a></li><li><a href="#karassery-bethel"><span data-en="Karassery Bethel Monastery" data-ml="കാരശ്ശേരി ബഥേൽ ആശ്രമം">Karassery Bethel Monastery</span><span>4</span></a></li><li><a href="#karukachal-mgd"><span data-en="Karukachal M.G.D. Monastery (Karunagiri)" data-ml="കറുകച്ചാൽ എം.ജി.ഡി ആശ്രമം (കരുണഗിരി)">Karukachal M.G.D. Monastery (Karunagiri)</span><span>12</span></a></li><li><a href="#kodanad-zion"><span data-en="Kodanad Zion Monastery" data-ml="കോടനാട് സെഹിയോൻ ആശ്രമം">Kodanad Zion Monastery</span><span>1</span></a></li><li><a href="#mylapra-st-kuriakose"><span data-en="Mylapra St. Kuriakose Monastery" data-ml="മൈലപ്ര മാർ കുര്യാക്കോസ് സഹദാ ആശ്രമം">Mylapra St. Kuriakose Monastery</span><span>6</span></a></li><li><a href="#njaliankuzhy-st-basil"><span data-en="Njaliankuzhy St. Basil Monastery" data-ml="ഞാലിയാകുഴി മാർ ബസേലിയോസ് ദയറ">Njaliankuzhy St. Basil Monastery</span><span>7</span></a></li><li><a href="#othera-st-george"><span data-en="Othera St. George Monastery" data-ml="ഓതറ മാർ ഗീവറുഗീസ് സഹദാ ദയറ">Othera St. George Monastery</span><span>7</span></a></li><li><a href="#pampady-st-kuriakose"><span data-en="Pampady St. Kuriakose Monastery" data-ml="പാമ്പാടി മാർ കുര്യാക്കോസ് സഹദാ ദയറ">Pampady St. Kuriakose Monastery</span><span>1</span></a></li><li><a href="#pathanamthitta-st-basil"><span data-en="Pathanamthitta St. Basil Monastery" data-ml="പത്തനംതിട്ട മാർ ബസേലിയോസ് ദയറ">Pathanamthitta St. Basil Monastery</span><span>8</span></a></li><li><a href="#pathanapuram-mount-tabor"><span data-en="Pathanapuram Mount Tabor Monastery" data-ml="പത്തനാപുരം താബോർ മല ദയറ">Pathanapuram Mount Tabor Monastery</span><span>23</span></a></li><li><a href="#powdikonam-mother-mary"><span data-en="Powdikonam Mother Mary Monastery" data-ml="പൗഡിക്കോണം മാതാ മറിയം ആശ്രമം">Powdikonam Mother Mary Monastery</span><span>5</span></a></li><li><a href="#puthuppadi-st-pauls"><span data-en="Puthuppadi St. Paul’s Monastery" data-ml="പുതുപ്പാടി മാർ പൗലോസ് ദയറ">Puthuppadi St. Paul’s Monastery</span><span>14</span></a></li><li><a href="#ranni-holy-trinity"><span data-en="Ranni Holy Trinity Monastery" data-ml="റാന്നി ഹോളി ട്രിനിറ്റി ആശ്രമം">Ranni Holy Trinity Monastery</span><span>10</span></a></li><li><a href="#ranni-perunad-bethany"><span data-en="Ranni-Perunad Bethany Monastery" data-ml="റാന്നി-പെരുനാട് ബഥനി ആശ്രമം">Ranni-Perunad Bethany Monastery</span><span>16</span></a></li><li><a href="#roha-gregorian"><span data-en="Roha Gregorian Ashram (Killa)" data-ml="റോഹ ഗ്രിഗോറിയൻ ആശ്രമം (കില്ല)">Roha Gregorian Ashram (Killa)</span><span>10</span></a></li><li><a href="#sasthamcotta-mount-horeb"><span data-en="Sasthamcotta Mount Horeb Monastery" data-ml="ശാസ്താംകോട്ട ഹോറേബ് മല ആശ്രമം">Sasthamcotta Mount Horeb Monastery</span><span>7</span></a></li><li><a href="#sooranad-mount-sinai-monastery"><span data-en="Sooranad Mount Sinai Monastery" data-ml="ശൂരനാട് സീനായി മല ആശ്രമം">Sooranad Mount Sinai Monastery</span><span>2</span></a></li><li><a href="#south-piramadom-mar-augen"><span data-en="South Piramadom Mar Augen Monastery" data-ml="തെക്കൻ പിരമടം മാർ ഔഗേൻ ആശ്രമം">South Piramadom Mar Augen Monastery</span><span>5</span></a></li><li><a href="#tehachapi-st-gregory"><span data-en="Tehachapi St. Gregory the Theologian Monastery" data-ml="തെഹചാപി മാർ ഗ്രീഗോറിയോസ് ദയറ">Tehachapi St. Gregory the Theologian Monastery</span><span>1</span></a></li><li><a href="#thadagam-christa-sishya"><span data-en="Thadagam Christa Sishya Monastery" data-ml="തടാകം ക്രിസ്ത ശിഷ്യ ആശ്രമം">Thadagam Christa Sishya Monastery</span><span>8</span></a></li><li><a href="#thannithode-st-antony"><span data-en="Thannithode St. Antony’s Monastery" data-ml="തണ്ണിത്തോട് മാർ അന്തോണിയേസ് ആശ്രമം">Thannithode St. Antony’s Monastery</span><span>1</span></a></li><li><a href="#vakathanam-vallikkattu"><span data-en="Vakathanam Vallikkattu St. Mary’s Monastery" data-ml="വാകത്താനം വള്ളിക്കാട്ട് മർത്തമറിയം ദയറ">Vakathanam Vallikkattu St. Mary’s Monastery</span><span>2</span></a></li><li><a href="#vettickal-st-thomas"><span data-en="Vettickal St. Thomas Monastery" data-ml="വെട്ടിക്കൽ മാർത്തോമ്മൻ ദയറ">Vettickal St. Thomas Monastery</span><span>1</span></a></li></ul></details>
+<p class="mp-none" id="mpnone" hidden data-en="No monastery, ashram or monk matches that search." data-ml="ഈ തിരയലിന് ചേരുന്ന ദയറയോ ആശ്രമമോ സന്യാസിയോ ഇല്ല.">No monastery, ashram or monk matches that search.</p>
 <div class="mc-card" id="abu-road-jyothis">
 <div class="flex items-baseline gap-3 mb-1"><h2 class="font-serif font-normal text-xl sm:text-2xl text-ink dark:text-ivory" data-en="Abu Road Epiphany Monastery" data-ml="അബു റോഡ് ജ്യോതിസ് ആശ്രമം">Abu Road Epiphany Monastery</h2><span class="font-sans text-[11px] tracking-wide text-muted">3</span></div>
 <p class="mc-sub"><span class="mc-order" data-en="Jyothis Community" data-ml="ജ്യോതിസ് സമൂഹം">Jyothis Community</span></p>
@@ -263,7 +331,7 @@ html[lang="ml"] .pgnote>summary{letter-spacing:normal;text-transform:none;font-s
 </ol></div>
 <div class="mc-card" id="karukachal-mgd">
 <div class="flex items-baseline gap-3 mb-1"><h2 class="font-serif font-normal text-xl sm:text-2xl text-ink dark:text-ivory" data-en="Karukachal M.G.D. Monastery (Karunagiri)" data-ml="കറുകച്ചാൽ എം.ജി.ഡി ആശ്രമം (കരുണഗിരി)">Karukachal M.G.D. Monastery (Karunagiri)</h2><span class="font-sans text-[11px] tracking-wide text-muted">12</span></div>
-<p class="mc-sub"><span class="mc-order" data-en="St. Thomas Karuna Samooham" data-ml="മാർത്തോമ്മൻ കാരുണ്യ സമൂഹം">St. Thomas Karuna Samooham</span></p>
+<p class="mc-sub"><span class="mc-order" data-en="Society of the Mercy of St. Thomas" data-ml="മാർത്തോമ്മൻ കാരുണ്യ സമൂഹം">Society of the Mercy of St. Thomas</span></p>
 <dl class="mc-info"><div><dt><span data-en="Founder" data-ml="സ്ഥാപകൻ">Founder</span></dt><dd><span data-en="H.G. Geevarghese Mar Osthathios" data-ml="അഭി. ഗീവർഗീസ് മാർ ഒസ്താത്തിയോസ്">H.G. Geevarghese Mar Osthathios</span></dd></div><div><dt><span data-en="Established" data-ml="സ്ഥാപിതം">Established</span></dt><dd><span data-en="1983" data-ml="1983">1983</span></dd></div><div><dt><span data-en="Superior" data-ml="സുപ്പീരിയർ">Superior</span></dt><dd><span data-en="H.G. Dr. Yuhanon Mar Chrisostomos" data-ml="അഭി. ഡോ. യൂഹാനോൻ മാർ ക്രിസോസ്റ്റമോസ്">H.G. Dr. Yuhanon Mar Chrisostomos</span></dd></div><div class="wide"><dt><span data-en="Headquarters" data-ml="ആസ്ഥാനം">Headquarters</span></dt><dd><span data-en="M.G.D. Ashram, Karunagiri, Karukachal" data-ml="എം.ജി.ഡി. ആശ്രമം, കരുണഗിരി, കറുകച്ചാൽ">M.G.D. Ashram, Karunagiri, Karukachal</span></dd></div></dl>
 <details class="mc-fold"><summary><span data-en="Institutions" data-ml="സ്ഥാപനങ്ങൾ">Institutions</span> <b>3</b></summary><ul class="mc-list"><li><span data-en="Karunagiri Balabhavan" data-ml="കരുണഗിരി ബാലഭവൻ">Karunagiri Balabhavan</span></li><li><span data-en="Karunya Guidance Centre" data-ml="കാരുണ്യ ഗൈഡൻസ് സെന്റർ">Karunya Guidance Centre</span></li><li><span data-en="Karunya Vishranti Bhavan" data-ml="കാരുണ്യ വിശ്രാന്തി ഭവൻ">Karunya Vishranti Bhavan</span></li></ul></details>
 <ol class="flex flex-col mc-members">
@@ -582,6 +650,53 @@ function load(e){e.style.backgroundImage='url('+e.getAttribute('data-s')+')';e.r
 if(!('IntersectionObserver' in window)){els.forEach(load);return;}
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){load(x.target);io.unobserve(x.target);}});},{rootMargin:'600px 0px'});
 els.forEach(function(e){io.observe(e);});})();
+</script>
+<button type="button" class="mp-top" id="mpTop"><span data-en="↑ Top" data-ml="↑ മുകളിലേക്ക്">↑ Top</span></button>
+<script id="mp-script">
+(function () {
+  var root = document.documentElement, cards = [].slice.call(document.querySelectorAll(".mc-card"));
+  if (!cards.length) return;
+  root.classList.add("mp-js");
+  var q = document.getElementById("mpq"), all = document.getElementById("mpall"), none = document.getElementById("mpnone"), top = document.getElementById("mpTop");
+  var jump = document.querySelector(".mc-jump");
+  if (jump) { jump.open = true; var sm = jump.querySelector("summary"); if (sm) sm.addEventListener("click", function (e) { e.preventDefault(); }); }
+  var tiles = {};
+  [].forEach.call(document.querySelectorAll(".mc-jump li"), function (li) { var a = li.querySelector("a"); if (a) tiles[a.getAttribute("href").slice(1)] = li; });
+  function hay(el) { var s = ""; [].forEach.call(el.querySelectorAll("[data-en]"), function (n) { s += " " + n.getAttribute("data-en") + " " + (n.getAttribute("data-ml") || ""); }); return s.toLowerCase(); }
+  var heads = cards.map(function (c) { return c.firstElementChild; });
+  cards.forEach(function (c, i) {
+    var h = heads[i];
+    c._h = hay(c); h.setAttribute("role", "button"); h.tabIndex = 0; h.setAttribute("aria-expanded", "false");
+    h.addEventListener("click", function () { set(c, !c.classList.contains("open")); syncAll(); });
+    h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); set(c, !c.classList.contains("open")); syncAll(); } });
+  });
+  function set(c, on) { c.classList.toggle("open", on); c.firstElementChild.setAttribute("aria-expanded", on ? "true" : "false"); }
+  function visible() { return cards.filter(function (c) { return !c.classList.contains("mp-hide"); }); }
+  function syncAll() { var v = visible(); all.classList.toggle("is-open", v.length > 0 && v.every(function (c) { return c.classList.contains("open"); })); }
+  all.addEventListener("click", function () { var v = visible(), on = !v.every(function (c) { return c.classList.contains("open"); }); v.forEach(function (c) { set(c, on); }); syncAll(); });
+  var searching = false;
+  function filter() {
+    var s = q.value.trim().toLowerCase(), n = 0;
+    if (s && !searching) { searching = true; cards.forEach(function (c) { c._pre = c.classList.contains("open"); }); }
+    cards.forEach(function (c) {
+      var hit = !s || c._h.indexOf(s) >= 0;
+      c.classList.toggle("mp-hide", !hit); if (tiles[c.id]) tiles[c.id].hidden = !hit;
+      [].forEach.call(c.querySelectorAll(".mc-members li"), function (li) { li.classList.toggle("mp-hit", !!s && hay(li).indexOf(s) >= 0); });
+      if (hit) n++;
+      if (s) set(c, hit); else if (searching) set(c, !!c._pre);
+    });
+    if (!s) searching = false;
+    none.hidden = n > 0; syncAll();
+  }
+  q.addEventListener("input", filter);
+  function fromHash() {
+    var id = decodeURIComponent(location.hash.slice(1)), c = id && document.getElementById(id);
+    if (c && c.classList.contains("mc-card")) { if (c.classList.contains("mp-hide")) { q.value = ""; filter(); } set(c, true); syncAll(); setTimeout(function () { c.scrollIntoView(); }, 30); }
+  }
+  window.addEventListener("hashchange", fromHash); fromHash();
+  window.addEventListener("scroll", function () { top.classList.toggle("on", window.scrollY > 900); }, { passive: true });
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
 </script>
 </body>
 </html>
